@@ -234,6 +234,81 @@ Notice that \eqref{eq:sn_variance} provides a mathematical underpinning of using
 As the saddle--node bifurcation is approached $\mu_0\to0$, which implies that $\text{Var}[X_t]\to+\infty$, providing the blow--up that justifies the adoption of the timeseries variance as an early--warning signal.
 
 \subsection{Large deviations theory}\label{subsec:ldt}
+While in a sufficiently short temporal interval $T>0$ the fluctuations of a sample path \eqref{eq:ito_form} will follow the Gaussian stationary distribution \eqref{eq:oup_distribution} of an equivalent OUP, extreme and rare events at the tail of such distribution will become more likely in the asymptotic regime $T\to\infty$.
+The probabilistic quantification of these rare events pertains to the \emph{theory of large deviations} largely developed in the $1960$s by Srinivasa Varadhan, Mark Freidlin and Alexander Wentzell.
+Here we introduce the fundamental aspects of the theory that are useful in the context of critical transitions whereby a rare event corresponds to the tipping point, i.e. a ``large deviation'' in the state of a sample path solving \eqref{eq:sde}.
+
+We start by specifing an initial condition $X_0=x\in \mathbb{R}$ for the one--dimensional initial value problem \eqref{eq:ivp} and a termination condition $X_T = y\in \mathbb{R}$ for some time horizon $T>0$.
+Let us then denote $\varphi(x,t)$ to be an absolutely continuous path connecting the initial condition $x$, i.e. $\varphi(x,0)=x$, to the termination condition, i.e. $\varphi(x,T)=y$.
+The probability of a sample path $X_t$ of the form \eqref{eq:ito_form} to follow such path $\varphi$ satisfies, in the small noise limit $D\to0$, a so--called \emph{large deviation principle} and it reads
+%
+\begin{equation}\label{eq:ldp}
+  \mathbb{P}\biggl(\sup_{t\in[0,T]} |X_t - \varphi(x,t)|<\delta\biggr)\asymp\exp\biggl(-\frac{S[\varphi]}{2D}\biggr),
+\end{equation}
+%
+where $S[\varphi]:\mathcal{C}(\mathbb{R},[0,T])\to \mathbb{R}^+$ is a (non--negative) functional quantifying the ``cost'' associated to a stochastic process to stay bounded in a cylinder of width $\delta>0$ centered around $\varphi$, while $\asymp$ denotes the log--asymptotic equivalence between the right and the left--hand side.
+The relation \eqref{eq:ldp} is thus equivalently written as
+%
+\begin{equation}\label{eq:ldp_equiv}
+  \lim_{D\to0} 2D \log \mathbb{P}\biggl(\sup_{t\in[0,T]} |X_t - \varphi(x,t)|<\delta\biggr)=-S[\varphi],
+\end{equation}
+%
+which makes more evident the interpretation of the functional $S$ to be the rate at which the probability of $X_t$ to stay bounded following $\varphi$ decays exponentially. 
+The Freidlin--Wentzell theorem establishes a rigorous form for this rate functional for SDEs of the form \eqref{eq:sde}, which reads 
+%
+\begin{equation}\label{eq:freidlin_wentzell}
+  S[\varphi] = \int_{0}^{T}L(\varphi,\dot{\varphi},t)dt,\quad L(\varphi,\dot{\varphi},t)=\frac{1}{2}\Bigl(\dot{\varphi} - f\bigl(\varphi(x,t)\bigr)\Bigr)^2 .
+\end{equation}
+%
+From \eqref{eq:freidlin_wentzell} it is easy to see why the rate functional $S$ quantifies the cost of following a certain path $\varphi$.
+In the deterministic case, i.e. $D=0$, $\varphi(x,t)$ corresponds to the unique solution of the (ordinary rather than stochastic) initial value problem \eqref{eq:ivp}, in which case $L(\varphi,\dot{\varphi},t)=0\implies S[\varphi]=0$.
+From \eqref{eq:ldp_equiv} then we get
+%
+\begin{equation*}
+  \mathbb{P}\biggl(\sup_{t\in[0,T]} |X_t - \varphi(x,t)|<\delta\biggr)=1,\quad\forall\delta>0,
+\end{equation*}
+%
+which means that the only sample path, in the deterministic case, out $x$ and terminating at $y$, is the unique solution $\varphi$ of the ordinary differential equation.
+In the stochastic case however, the probability for a sample path \eqref{eq:ito_form} to start at $x$ and hit the target $y$ at time $T$ contains contributions from all the paths $\varphi$ connecting $x$ to $y$.
+In the limit $D\to0$ the largest contributions thus come from those paths that minimize the rate functional in \eqref{eq:freidlin_wentzell} which, from calculus of variations, leads to the so--called \emph{Euler--Lagrange equations}
+%
+\begin{equation}\label{eq:euler_lagrange_equations}
+  \varphi(x,t) = \argmin_{\phi\in \mathcal{C}(\mathbb{R},[0,T])} S[\phi]\quad\iff\quad \frac{\delta S}{\delta\varphi} = \frac{d}{dt}\biggl(\frac{\partial L}{\partial\dot{\varphi}}\biggr) - \frac{\partial L}{\partial\varphi} = 0.
+\end{equation}
+%
+The solution of \eqref{eq:euler_lagrange_equations}, often referred to as the \emph{instanton}, is thus the most likely path for which the sample $X_t$ path connects $x$ to $y$ at time $T$.
+
+\subsubsection{The Ornstein--Uhlenbeck case}
+As an example that can be treated analytically, let us consider the OUP provided in \eqref{eq:oup} centered at $\tilde{x} = 0$ and with linear coefficient $\omega=1$.
+Let us specify a deterministic initial condition $X_0=0$ and a termination condition $X_T=y$ at finite time $T>0$.
+The instanton solving \eqref{eq:euler_lagrange_equations} is given by
+%
+\begin{equation}\label{eq:oup_instanton}
+  \varphi(0,t) = y\,\frac{\sinh(t)}{\sinh(T)},\quad S[\varphi] = y^2\,\frac{\bigl(\exp(2T) - 1\bigr)}{4\sinh^2(T)}.
+\end{equation}
+%
+Notice that $\lim_{T\to\infty}S[\varphi]=y^2>0$.
+
+Conversely, let us consider the cost associate to a sample path, connecting $0$ to $y$ at time $T>0$, to follow a linear path
+%
+\begin{equation}\label{eq:oup_linear_path}
+  \phi(0,t) = y\, \frac{t}{T},\quad S[\phi] = \frac{y^2}{2T}\biggl(1 + T + \frac{T^{\,2}}{3}\biggr).
+\end{equation}
+%
+In this case $\lim_{T\to\infty}S[\phi]=+\infty$, which means that in the asymptotic limit, the linear path $\phi$ becomes increasingly unlikely to connect $0$ to $y$.
+
+This discrepancy in the long--run is depicted by the Monte Carlo trials reported in Figure~\ref{fig:oup_ldt}.
+%
+\begin{figure}[!t]
+    \centering 
+    \includegraphics[keepaspectratio, width=0.75\textwidth]{../figures/oup_ldt.pdf}
+    \caption{Panel (a): Monte Carlo simulations of an OUP (black curves) with no shift, unitary linear coefficient, initial condition $X_0=0$ and termination condition $X_{10}=1$, following the instanton  $\varphi(0,t)$ (red curve) over the linear path $\phi(0,t)$ (blue curve).
+      Panel (b): cost $S$ associated to both the instanton \eqref{eq:oup_instanton} and the linear path \eqref{eq:oup_linear_path} for different termination times $T$.
+      Panel (c): probability of the sample paths $X_t$ to follow the instanton or the linear path for different termination times $T$.}
+    \label{fig:oup_ldt}
+\end{figure}
+
+\subsubsection{The Langevin case and Kramers' formula}
 In statistical mechanics, Kramer's formula quantifies the rate at which particles escape across potential barriers when subject to Langevin's equation of motion \eqref{eq:langevin}.
 Kramer's formula is sometimes expressed as the reciprocal of the escape time, usually referred to as the (mean) first exit time.
 Different derivations of the formula are available in the literature; we thus redirect the readers to \cite{Berglund2013} for a concise overview.
@@ -254,7 +329,14 @@ The large deviation principle applied to the saddle--node normal form \eqref{eq:
 \end{equation}
 
 \section{Dynamical systems}\label{sec:dynamical_systems}
-Introduce the autonomous saddle-node normal form and an example of coordinate transformations for the saddle-node bifurcation theorem.
+
+\subsection{Saddle--node normal form}\label{subsec:saddle_node}
+Introduce the autonomous saddle-node normal form.
+
+\subsubsection{Topological equivalence}\label{subsubsec:topological_equivalence}
+Example of coordinate transformations for the saddle-node bifurcation theorem.
+
+\subsection{Nonautonomoud extension}\label{subsec:nonautonomous_extension}
 Extend it to the dynamic case with the notion of pullback attractors.
 
 \subsection{Geometric singular perturbation theory}\label{subsubsec:gspt}
