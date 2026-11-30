@@ -309,24 +309,43 @@ This discrepancy in the long--run is depicted by the Monte Carlo trials reported
 \end{figure}
 
 \subsubsection{The Langevin case and Kramers' formula}
-In statistical mechanics, Kramer's formula quantifies the rate at which particles escape across potential barriers when subject to Langevin's equation of motion \eqref{eq:langevin}.
-Kramer's formula is sometimes expressed as the reciprocal of the escape time, usually referred to as the (mean) first exit time.
-Different derivations of the formula are available in the literature; we thus redirect the readers to \cite{Berglund2013} for a concise overview.
-It must be noted that, while limitations on Kramer's law vailidity exist (see \cite{Berglund2013}), our assumptions of stationary, $1-$dimensional dynamics subject to small, additive white noise fall within the applicability cases.
- 
-Given a double-well potential $V$ with desirable local minimum (stable equilibrium) $x=a$ and local maximum (unstable equilibrium) $x=b$, the rate at which particles, starting at $x=a$ and subject to white noise of intensity $\sqrt{2D}$, will escape over the saddle $x=b$ is given by
- 
+Another special case of large deviations in SDEs is the overdamped dynamics of praticles in a confining potential given by Langevin's equation of motion of the form \eqref{eq:langevin}.
+This case is of pivotal importance for the applications in critical transitions as the rare events of tipping from a stable equilibrium over an unstable one, quantified probabilistically by large deviations theory, coincide with escapes of particles from the wells of the confining potential across their saddles. 
+
+Following the same framework adopted thus far, let us consider an initial value problem for a SDE in Langevin form, where a particle is initialized at a local minimum $X_0 = x_{+,1}$ of a potential $V(x)$.
+Let us then assume that $V$ has an additional local minimum $x_{+,2}$, adjacent to $x_{+,1}$ and separated by a saddle $x_-$.
+To model critical transitions between steady--states in a metastable system using large deviations, we consider the termination condition $X_T=x_{+,2}$ and we therefore ask what instanton $\varphi$ will the overdamped particle follow to escape from $x_{+,1}$ to $x_{+,2}$ at time $T>0$.
+From \eqref{eq:freidlin_wentzell}, the rate functional reads
+%
+\begin{equation}\label{eq:langevin_action}
+  \begin{aligned}
+    S[\varphi] &= \frac{1}{2}\int_{0}^{T}\Bigl(\dot{\varphi} + V'(\varphi)\Bigr)^2dt = \frac{1}{2}\int_{0}^{T}\Bigl(\dot{\varphi} - V'(\varphi)\Bigr)^2dt + 2\int_{0}^{T}\dot{\varphi}\,V'(\varphi)dt = \\
+               &= \frac{1}{2}\int_{0}^{T}\Bigl(\dot{\varphi} - V'(\varphi)\Bigr)^2dt + 2\biggl(V\Bigl(\varphi(x,T)\Bigr) - V\Bigl(\varphi(x,0)\Bigr)\biggr) = \\
+               &= \frac{1}{2}\int_{0}^{T}\Bigl(\dot{\varphi} - V'(\varphi)\Bigr)^2dt + 2\Bigl(V(x_{+,2}) - V(x_{+,1})\Bigr). 
+  \end{aligned}
+\end{equation}
+%
+where in the second identify we have used the squared of a binomial $(a + b)^2 = (a - b)^2 + 4ab$, $\forall a,b\in \mathbb{R}$, in the third identity we have used the chain rule $\dot{V}(\varphi(x,t)) = \dot{\varphi}(x,t)V'(\varphi(x,t))$, and in the fourth identity we imposed the initial $\varphi(x,0)=x_{+,1}$ and termination condition $\varphi(x,T)=x_{+,2}$.
+
+Notice that the second term in \eqref{eq:langevin_action} only depend on the endpoints of the instanton $\varphi$, making it a constant over all the absolutely continuous paths $\phi$ connecting the initial and termination condition.
+As a result, in order to minimize the rate functional $S[\varphi]$, one needs to minimize the first (integral) term.
+Since the two local minima $x_{+,1/2}$ are separated by a saddle $x_-$, every path $\phi$ connecting them has to climb uphill, from $x_{+,1}$ to $x_-$, before rolling downhill from $x_-$ to $x_{+,2}$.
+In the uphill leg, which we assume to occur in the time window $[0,\tau]$ the path $\varphi$ joining $x_{+,1}$ to $x_-$ is a time--reversed gradient flow, i.e. $\dot{\varphi}=V'(\varphi)$; in the downhill leg, which we assume to occur in the time window $[\tau,T]$, the path $\varphi$ joining $x_-$ to $x_{+,2}$ follows the gradient flow, i.e. $\dot{\varphi} = -V'(\varphi)$.
+Splitting the first term in \eqref{eq:langevin_action}, and after trivial algebraic steps, we end up with
+%
+\begin{equation}\label{eq:larged_deviation_principle}
+  S[\varphi] = 2\Bigl(V(x_-) - V(x_{+,1})\Bigr)\quad\implies\quad \mathbb{P}(x_{+,2},T | x_{+,1},0) \asymp\exp\biggl(-\frac{\Delta V}{D}\biggr),
+\end{equation}
+%
+where we introduced the potential barrier $\Delta V\coloneqq V(x_-) - V(x_{+,1})$ separating the minimum $x_{+,1}$ at the starting well of $V$ from its saddle $x_-$.
+
+The large deviation principle \eqref{eq:larged_deviation_principle} is found in statistical mechanics in the form of Kramer's formula
+%
 \begin{equation}\label{eq:kramer_escape_formula}
-        R_{K} = \frac{\sqrt{|V''(x_-)|V''(x_+)}}{2\pi}\exp\bigg(-\frac{\Delta V}{D}\bigg)\,,
+  R_{K} = \frac{\sqrt{|V''(x_-)|V''(x_+)}}{2\pi}\exp\bigg(-\frac{\Delta V}{D}\bigg)\,,
 \end{equation}
 %
-where $\Delta V_{a\to b} = V(b) - V(a)$ quantifies the potential barrier that the Langevin overdamped particle has to overcome in order to escape, and $V''(a),V''(b)$ quantify the local curvature of $V$ around the well and the hilltop respectively.
-%
-The large deviation principle applied to the saddle--node normal form \eqref{eq:saddle_node_normal_form} gives
-%
-\begin{equation}\label{eq:ldp_saddle_node}
-  R(\mu) = \exp\bigl(-\Delta V(\mu)\bigr) = \dots
-\end{equation}
+which quantifies the rate at which particles escape across potential barriers when subject to Langevin's equation of motion \eqref{eq:langevin} and it is the the reciprocal of the escape time, usually referred to as the (mean) first exit time.
 
 \section{Dynamical systems}\label{sec:dynamical_systems}
 
