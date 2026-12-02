@@ -348,15 +348,88 @@ The large deviation principle \eqref{eq:larged_deviation_principle} is found in 
 which quantifies the rate at which particles escape across potential barriers when subject to Langevin's equation of motion \eqref{eq:langevin} and it is the the reciprocal of the escape time, usually referred to as the (mean) first exit time.
 
 \section{Dynamical systems}\label{sec:dynamical_systems}
+In \S~\ref{sec:framework} we introduced the concepts of equilibria and linear stability of attractors in the dynamical systems sense for the deterministic limit of SDEs of the form \eqref{eq:sde}.
+We have also discussed how the collision, and subsequent annihilation, of a stable and unstable equilibrium is a generic characteristic of critical transitions, with the saddle--node normal form being the prototypical case for studying tipping points and the extracting precursors of CSD.
 
-\subsection{Saddle--node normal form}\label{subsec:saddle_node}
-Introduce the autonomous saddle-node normal form.
+To show how a generic bifurcation--induced tipping event can be modeled using a saddle--node normal form, we first need to establish some sort of equivalence between different dynamical systems.
+Loosely speaking, by continuous--time dynamical system we mean an arbitraly large but finite set of parametrized ordinary differential equations of the form
+%
+\begin{equation}\label{eq:dynamical_system}
+  \dot{x} = f(x;\mu),
+\end{equation}
+%
+where $x\in \mathbb{R}^{d}$ is a vector collecting $d\geq1$ state variables of the system, $f:\mathbb{R}^{d}\to\mathbb{R}^d$ is a Lipschitz continuous vector field and $\mu\in\mathbb{R}^{p}$ is a vector of $p\geq1$ parameters of such vector field.
+Note that \eqref{eq:dynamical_system} is the deterministic limit (i.e. $\sigma=0$) of \eqref{eq:sde}.
+Two dynamical systems $\dot{x}=f(x)$, $\dot{y}=g(y)$, with $x,y\in \mathbb{R}^{d}$ are said to be \emph{topologically equivalent} if there exists a smooth and invertible change of coordinates $h: \mathbb{R}^{d}\to \mathbb{R}^{d}$, with smooth inverse $h^{-1}$ (often called \emph{homeomorphism}), such that, for all $x\in \mathbb{R}^{d}$
+%
+\begin{equation}\label{eq:topological_equivalence}
+  \dot{x} = f(x) = \bigl(Dh(x)\bigr)\bigl(g\circ h\bigr)(x).
+\end{equation}
+%
+The equivalence in \eqref{eq:topological_equivalence} essentially establishes that we can get $\dot{y}=g(y)$ from $\dot{x}=f(x)$ via a change of coordinates $y=h(x)$ provided that $h$ is smooth together with its inverse.
+Furthermore, the new dynamical system $\dot{y}=g(y)$ is qualitatively similar to $\dot{x} = f(x)$ as the equilibria of the latter are preserved in the former, alongside their stability, via the homeomorphism $h$.
 
-\subsubsection{Topological equivalence}\label{subsubsec:topological_equivalence}
-Example of coordinate transformations for the saddle-node bifurcation theorem.
+If one now considers a parametrized version of a dynamical system \eqref{eq:dynamical_system}, then the same reasoning regarding topological equivalence can now be applied in the context of bifurcations.
+In particular, suppose a one--dimensional parameter space (i.e. $p=1$) and consider two distinct parameter values $\mu_1,\mu_2\in\mathbb{R}$, $\mu_1<\mu_2$, then $f_1(x)\coloneqq f(x;\mu_1)\neq f(x;\mu_2)\eqqcolon f_2(x)$; if $f_1$ and $f_2$ are not topologically equivalent than we say that a bifurcation has occured at some point $\mu_c$ (called the \emph{bifurcation} or \emph{critical value}) in the parameter interval $[\mu_1,\mu_2]\subset\mathbb{R}$.
 
-\subsection{Nonautonomoud extension}\label{subsec:nonautonomous_extension}
-Extend it to the dynamic case with the notion of pullback attractors.
+The notion of topological equivalence can thus be further generalized to parameter--dependent vector fields; suppose we have the following dynamical systems
+%
+\begin{equation*}
+  \dot{x}=f(x;\mu)\quad\text{and}\quad\dot{y}=g(y;\nu),
+\end{equation*}
+%
+where $f,\,g:\mathbb{R}^{d}\to\mathbb{R}^{d}$ and $\mu,\,\nu\in\mathbb{R}^{p}$.
+Then $f$ and $g$ are topologically equivalent if there exist a homeomorphism $q$ of the parameter space $\nu = q(\mu)$ and a parameter--dependent change of coordinates $h_{\mu}$ of the state space $y = h_{\mu}(x)$ such that solutions $x(t)$ at parameter $\mu$ map to solutions $y(t)$ at parameter $\nu$.
+
+\subsection{The saddle--node normal form}
+Of the many bifurcations that have been characterized in the past sixty years, the saddle--node bifurcation is the one that is of sole interest in this thesis as it is able to produce the bifurcation--induced critical transitions of interest in the many applications discussed throughout Chapter~\ref{chap:introduction}.
+
+The saddle--node bifurcation involves two equilibria, one stable and one unstable; when the two meet, for some critical value $\mu_c$ of the parameter of the vector field $f$, they collapse onto a non--hyperbolic equilibrium and vanish from the state space subsequentially.
+As it involves two equilibria of a vector field, which are localized regions of measure zero of the state space, the saddle--node bifurcation is a so--called \emph{local bifurcation}.
+
+Different systems, of different dimensionality, can undergo a saddle--node bifurcation involving different equilibria at differnt critical values.
+Nonetheless, the bifurcation diagrams of all these system will appear like folds locally to their saddle--node bifurcations; these folds look like the one depicted in Figure~\ref{fig:slow_fast_model} where the stable equilibrium $x_+(\mu)=\sqrt{-\mu}$ (blue curves) collides with the unstable equilibrium $x_-(\mu)=-\sqrt{-\mu}$ (red curves) at the critical value $\mu_c=0$.
+The shape of the fold, induced by the square root dependence of the equilibria involved in the bifurcation on the parameter $\mu$ is also generic as displayed in Figure~\ref{fig:bistable_saddle_node} for a bistable, one--dimensional system of the form
+%
+\begin{equation}\label{eq:bistable_saddle_node}
+  \dot{x} = g(x;\nu) = \nu + x - x^3.
+\end{equation}
+%
+Note how both saddle--node bifurcations at parameter values $\nu_{c,1} = -2/3\sqrt{3}$, involving the stable $x_{+,2}$ (lower blue curve) and the unstable equilibrium $x_{-}$ (red curve), and $\nu_{c,2} = +2/3\sqrt{3}$, involving the stable $x_{+,1}$ (lower blue curve) and the unstable equilibrium $x_{-}$, display the same fold shape depicted in Figure~\ref{fig:slow_fast_model}.
+%
+\begin{figure}[!t]
+    \centering 
+    \includegraphics[keepaspectratio, width=\textwidth]{../figures/bistable_saddle_node.pdf}
+    \caption{Bifurcation diagram of the equilibria (blue for stable branches and red for unstable branches) of the one--dimensional system \eqref{eq:bistable_saddle_node} showing two saddle--node bifurcations at distinct critical values $\nu_{c,1/2}=\mp2/3\sqrt{3}$.
+    The parameter range $[\mu_{c,1},\mu_{c,2}]$ identifies a region of bistability in which both attractors $x_{+,1}$ and $x_{+,2}$ are present in the state space; this gives rise to significant and interesting dynamics such as the presence of hystereses loops and, crucially for us, critical transitions between steady--states such as those depicted in Figure~\ref{fig:may_model}.}
+    \label{fig:bistable_saddle_node}
+\end{figure}
+%
+For this reason, the system
+%
+\begin{equation}\label{eq:saddle_node}
+  \dot{x} = f(x;\mu) = -\mu - x^2.
+\end{equation}
+%
+that generates the bifurcation diagram in Figure~\ref{fig:slow_fast_model} is particularly important to describe, generically, any saddle--node bifurcation encountered in the context of critical transition.
+The system given in \eqref{eq:saddle_node}, which we note being the deterministic limit of \eqref{eq:saddle_node_normal_form}, is known as the saddle--node (topological) normal form. 
+This means that any generic, one--dimensional dynamical system $\dot{x}=f(x;\mu)$ that undergoes a saddle--node bifurcation at the origin $x=0$ and critical value $\mu_c=0$, is topologically equivalent to \eqref{eq:saddle_node}, locally to its origin at least, under an appropriate change of coordinates and provided it satisfies a genericity $Df(0;0)=0$, nondegeneracy $\partial_{xx}^2f(0;0)\neq0$ and transversailty condition $\partial_{\mu}f(0;0)\neq0$.
+This result (which is formally known as the \emph{fold} or \emph{saddle--node normal form theorem}) trivially extends to any one--dimensional system that undergoes a saddle--node bifurcation at a coordinate $x\neq0$ and critical parameter value $\mu_c\neq0$ via a trivial coordinate change as discussed above.
+
+As an example let us consider the bistable system \eqref{eq:bistable_saddle_node}, whose bifurcation diagram is depicted in Figure~\ref{fig:bistable_saddle_node}.
+First, we observe that at $\nu_{c,1/2}=\mp2/3\sqrt{3}$, the vector field vanishes at $x_{c,1/2}=\pm1/\sqrt{3}$ with vanishing Jacobian $Dg(x_{c,1/2};\nu_{c,1/2})=0$, thus satisfying the genericity condition; furhermore both the nondegeneracy $\partial_{xx}^2 g(x_{c,1/2};\nu_{c,1/2})=\mp2\sqrt{3}\neq0$ and transversality conditions $\partial_{\nu} g(x_{c,1/2};\nu_{c,1/2})=1\neq0$ hold, which allows us to conclude that $(x_{c,1/2},\nu_{c,1/2})$ are two saddle--node bifurcations for \eqref{eq:bistable_saddle_node}.
+Focusing on the leftmost bifurcation (the same results hold for the rightmost one $g$ is odd), let us introduce the shifted coordinate $y = h_{\nu}(x) = x-x_{c,2}$ and parameter $\mu = q(\nu) = \nu - \nu_{c,2}$ (note that both $h_{\nu}$ and $q$ are smooth transformations with smooth inverses).
+Rewriting \eqref{eq:bistable_saddle_node} in the shifted variables reads
+%
+\begin{equation}\label{eq:shifted_saddle_node}
+  \begin{aligned}
+    \dot{y} &= (\mu + \nu_{c,2}) + (y + x_{c,2}) + (y + x_{c,2})^3 = \\
+            &= \mu - \frac{3}{\sqrt{3}}y^2 - y^3 = \\
+            &= -\mu - y^2 -\frac{1}{3}y^3,
+  \end{aligned}
+\end{equation}
+%
+where at the first line we used the identity $\nu_{c,2} = -x_{c,2} + x_{c,2}^3$ and the genericity condition $1 - 3 x_{c,2}=0$ provided by the vanishing Jacobian, while at the second line we simply rescaled the coordinates $(y,\mu)\mapsto(\sqrt{3}y,-\sqrt{3}\mu)$.
+Since dropping the cubic term in \eqref{eq:shifted_saddle_node} does not affect the local behaviour of $g$ near its equilibria, the system is now reduced in a saddle--node normal form \eqref{eq:saddle_node}.
 
 \subsection{Geometric singular perturbation theory}\label{subsubsec:gspt}
-Main results of Fenichel theory.
