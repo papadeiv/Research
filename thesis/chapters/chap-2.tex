@@ -1,19 +1,24 @@
-In the following, and for the rest of this paper, we will treat functions $y$ that depend both on the state variable $x$ and on time $t$, i.e. $y=y(x,t)$.
-To avoid confusion with regards to differentiation we will adopt the following notation
+The study of critical transitions and their precursors is, by its very nature, highly interdisciplinary.
+In the mathematical context, several disciplines need to be considered in order to obtain a self--contained, somewhat complete view of the research area.
+In this chapter we provide the minimal amount of mathematical background in order to establish the theory of early--warning signals in tipping events induced by bifurcations.
+To do so we split the preliminaries into two main areas: the theory of continuous--time stochastic processes in \S~\ref{sec:stochastic_processes}, and the theory of dynamical systems in \S~\ref{sec:dynamical_systems}.
+
+While we aim for rigour and completeness, we will state results that are commonly known in the literature without proving them; our scope is to equip the reader with the necessary tools to properly contextualize the novel research presented in the later chapters of the present thesis without overwhelming the work with relatively well-established results.
+Both sections presented here culminate with advanced, frontier level topics in stochastic processes and dynamical systems, namely the theory of large deviations in \S~\ref{subsec:ldt} and the theory of singular perturbations in \S~\ref{subsubsec:gspt}.
+These two theories form the cornerstone of the research outlined in subsequent chapters and as such we strongly encourage readers already familiar with stochastic processes and dynamical systems to still consult those for proper context.
+
+Finally, in the following chapter and throughout the rest of the thesis, we will frequently encounter functions $g$ that depend both on the state variable $x$ and on time $t$. 
+To distinguish between differentiation with respect to one or the other argument we hereby introduce the following notation
 %
 \begin{equation*}
-        \dot{y}:=\partial_t\,y(x,t)\quad \text{and}\quad y':=\partial_x\,y(x,t)\,.
+  \dot{g}:=\partial_t\,g(x,t)\quad \text{and}\quad g':=\partial_x\,g(x,t)\,.
 \end{equation*}
-%
-
-Furthermore, we will only consider one--dimensional systems as the techniques of early--warning developed throughout this thesis only apply to univariate timeseries.
-This assumption does not limit the generality of the methods discussed throughout; as we will see in thei chapter in fact, the results based on one--dimensional stochastic dynamical systems of saddle--node type can be easily extended to higher dimensions provided the correct homeomorphism in the specified coordinates system.
 
 \section{Stochastic processes}\label{sec:stochastic_processes}
 
-The centerpiece of the mathematical modelling of critical transitions are stochastic differential equations (SDEs) of the form \eqref{eq:sde}.
+The centerpiece of the mathematical modelling of critical transitions is SDEs of the form \eqref{eq:sde}.
 Loosely speaking, these are differential equations in which the forcing term on the right--hand side of the equation features a deterministic component (often called the \emph{drift}) and a random perturbation (often called the \emph{diffusion}).
-The solution $X_t$ of the initial valued problem
+The solution $X_t$ of the initial value problem
 %
 \begin{equation}\label{eq:ivp}
    \begin{cases}
@@ -28,7 +33,7 @@ where $x\in\mathbb{R}$ prescribes a deterministic initial condition, is thus a s
   X_t = x + \int_{0}^{t}f(X_s)ds + \sigma\int_{0}^{t}dW_s.
 \end{equation}
 %
-The first integral term in \eqref{eq:ito_form} involving the drift $f$ is a an ordinary Lebesgue integral over time whereas the second integral term is an It\^{o} integral over the Brownian motion $W_t$ which coincides, in the $n\to\infty$ limit, to a Riemann sum
+The first integral term in \eqref{eq:ito_form} involving the drift $f$ is an ordinary Lebesgue integral over time whereas the second integral term is an It\^{o} integral over the Brownian motion $W_t$ which coincides, in the $n\to\infty$ limit, with a Riemann sum
 %
 \begin{equation}\label{eq:ito_integral}
   \int_{0}^{t}dW_s = \lim_{n\to\infty}\sum_{[t_j,t_{j+1}]\in t_n}^{}(W_{t_{j+1}} - W_{t_j}),
@@ -45,7 +50,7 @@ Assuming that the drift term $f$ of \eqref{eq:ivp} is a conservative vector fiel
 %
 where $V(x)$ is a potential function whose gradient reconstructs the drift, i.e. $f(x) = -V'(x)$, and $D\coloneqq\sigma^2/2$.
 The differential form \eqref{eq:langevin} is commonly known as a \emph{Langevin equation} which intends to model the motion of an overdamped particle trapped, in thermal equilibrium, by the confining potential $V$.
-This form allows us to conveniently map equilibria of the system, defined as the roots of $f$, to stationary points of $V$; in particular a stable equilibrium $x_+$, as given in \eqref{eq:stable_equilibrium} corresponds to a local minimum of $V$ whereas an unstable equilibrium $x_-$, as given in \eqref{eq:unstable_equilibrium}, corresponds to local maximum of $V$.
+This form allows us to conveniently map equilibria of the system, defined as the roots of $f$, to stationary points of $V$; in particular a stable equilibrium $x_+$, as given in \eqref{eq:stable_equilibrium} corresponds to a local minimum of $V$ whereas an unstable equilibrium $x_-$, as given in \eqref{eq:unstable_equilibrium}, corresponds to a local maximum of $V$.
 
 \subsection{Transition probabilities}\label{subsec:transition_probabilities}
 A continuous in time stochastic process of the form \eqref{eq:ito_form} identifies a sequence $\{X_t\}_{t\geq0}$ of random variables $X_t$ over a specified state space (in this case $\mathbb{R}$).
@@ -56,7 +61,7 @@ To distinguish and characterize different stochastic processes, one usually adop
 \end{equation*}
 %
 over the set of all possible pairs $(x_j,t_j)\in \mathbb{R}\times\mathbb{R}^+$, with ordering $t_j<t_{j+1}$.
-The dimensionality of this problem makes the task of writing this joint probability distribution over the state space impossible and instead one focuses in describing the conditional probability of future states given current and past history of observations
+The dimensionality of this problem makes the task of writing this joint probability distribution over the state space impossible and instead one focuses on describing the conditional probability of future states given current and past history of observations
 %
 \begin{equation}\label{eq:transition_probabilities}
   p(x_{j+1},t_{j+1};\dots | x_1,t_1;\dots;x_j,t_j) = \frac{p(x_1,t_1;\dots;x_j,t_j;x_{j+1},t_{j+1};\dots)}{p(x_1,t_1;\dots;x_j,t_j)}.
@@ -83,7 +88,7 @@ It is well established that any process with independent time increments is a Ma
 \end{equation}
 %
 over all states $x,y\in \mathbb{R}$ and for all times $0\leq s<t$, with the set $\Delta x \coloneqq x\pm dx$.
-The evolution equation prescribed by \eqref{eq:langevin} and the definition of a transition probability density \eqref{eq:differential_markov_property} featuring the Markov property ensures that, at each time $t$, the probability of certain states $x$ are described by the solution of the Fokker-Planck equation
+The evolution equation prescribed by \eqref{eq:langevin} and the definition of a transition probability density \eqref{eq:differential_markov_property} featuring the Markov property ensure that, at each time $t$, the probability of certain states $x$ is described by the solution of the Fokker-Planck equation
 %
 \begin{equation}\label{eq:fpe}
   \partial_{t}p(x,t) = \partial_{x}(V'(x)\,p(x,t)) + D\,\partial_{xx}^{2}p(x,t)\,,
@@ -91,12 +96,22 @@ The evolution equation prescribed by \eqref{eq:langevin} and the definition of a
 %
 which is a parabolic partial differential equation of first--order in time and second--order in state space.
 In order for a solution $p(x,t)$ of \eqref{eq:fpe} (sometimes referred to as the \emph{forward Kolmogoroff equation}) to describe the time--dependent probability distribution of the states of a stochastic process \eqref{eq:ito_form}, appropriate initial and boundary conditions need to be specified.
-If the initial condition of the initial valued problem \eqref{eq:ivp} is deterministic (e.g. $X_0 = x_0\in \mathbb{R}$), then the prescribed initial condition for \eqref{eq:fpe} is $p(x,0) = \delta(x-x_0)$.
+If the initial condition of the initial value problem \eqref{eq:ivp} is deterministic (e.g. $X_0 = x_0\in \mathbb{R}$), then the prescribed initial condition for \eqref{eq:fpe} is $p(x,0) = \delta(x-x_0)$.
 As for the boundary conditions, these are usually dictated by the shape of the confining potential $V$ and the state space over which it is defined.
 For our purposes, the state space will be open and unbounded and as such we require $V$ to grow sufficiently fast at $x\to\pm\infty$ so that $p(x)\to 0$ as $x\to\pm\infty$.
 
+\begin{figure}[!t]
+    \centering 
+    \includegraphics[keepaspectratio, width=\textwidth]{../figures/double_well_potential.pdf}
+    \caption{Different configurations of a generic double-well potential leading to qualitatively different solutions of \eqref{eq:langevin} and bi--modal stationary distributions \eqref{eq:boltzmann_distribution}.
+      Panels (a1-a3): shape of the confining potential with local minima $x_{+,1}$, $x_{+,2}$ and local maximum $x_-$.
+      Panels (b1-b3): representative sample paths of \eqref{eq:langevin} for a particle starting from the rightmost local minimum $x_{+,2}$.
+             Panels (c1-c3): empirical stationary distribution of the above timeseries depicted as histograms of homogeneous bin width.}
+    \label{fig:double_well_potential}
+\end{figure}
+%
 Equipped with this, one is interested in finding stationary solutions of \eqref{eq:fpe}, usually named \emph{equilibrium distributions}. 
-These types of probability densities play a pivotal role in statistical mechanics, and the more general dynamics of complex systems, as it allows to describe the long term behaviour of stable states in thermal equilibrium with the external environment.
+These types of probability densities play a pivotal role in statistical mechanics, and the more general dynamics of complex systems, as they allow us to describe the long term behaviour of stable states in thermal equilibrium with the external environment.
 Setting the left--hand side of \eqref{eq:fpe} to zero then yields a second-order, homogeneous ordinary differential equation with non-constant coefficients
 %
 \begin{equation*}
@@ -125,17 +140,7 @@ which has the same form as the Boltzmann--like distribution specified in \eqref{
 playing the role of the partition function of the energy of the system.
 The explicit dependence of the stationary distribution \eqref{eq:boltzmann_distribution} on the confining potential $V(x)$ allows for a more straightforward characterization of the probability densities of the steady--states of \eqref{eq:langevin}.
 In particular, multistability (i.e. the existence of more than one local minimum of $V$) translates into the multi--modality of the stationary distribution as depicted in Figure~\ref{fig:double_well_potential}.
-%
-\begin{figure}[!t]
-    \centering 
-    \includegraphics[keepaspectratio, width=\textwidth]{../figures/double_well_potential.pdf}
-    \caption{Different configurations of a generic double-well potential leading to qualitatively different solutions of \eqref{eq:langevin} and bi--modal stationary distributions \eqref{eq:boltzmann_distribution}.
-      Panels (a1-a3): shape of the confining potential with local minima $x_{+,1}$, $x_{+,2}$ and local maximum $x_-$.
-      Panels (b1-b3): representative sample paths of \eqref{eq:langevin} for a particle starting from the rightmost local minimum $x_{+,2}$.
-             Panels (c1-c3): empirical stationary distribution of the above timeseries depicted as histograms of homogeneous bin width.}
-    \label{fig:double_well_potential}
-\end{figure}
-%
+
 \subsection{The Ornstein--Uhlenbeck process}\label{subsec:oup}
 One of the simplest SDEs that can be considered takes the form 
 %
@@ -186,14 +191,25 @@ with the drift term $f(x;\mu) = -\mu - x^2$ being quadratic in $x$.
 This nonlinear SDE is the centerpiece of a significant portion of the existing literature on critical transitions and early--warning signals and it will be used extensively throughout this thesis for the derivation of most of the results with little loss in generality (see \S~\ref{sec:dynamical_systems} for more details regarding this).
 Notice that \eqref{eq:saddle_node_normal_form} can be rewritten in Langevin form \eqref{eq:langevin} with a cubic polynomial $V(x;\mu) = \mu x + x^3/3$ as its potential.
 
-As discussed in \S~\ref{sec:framework}, for any strictly negative values of $\mu$, the quadratic drift term has two equilibria $x_{\pm}(\mu)=\pm\sqrt{-\mu}$, which also correspond to the local minimum and local maximum of $V$ respectively.
+\begin{figure}[!t]
+    \centering 
+    \includegraphics[keepaspectratio, width=\textwidth]{../figures/oup_approximation.pdf}
+    \caption{Comparison between the long--run statistics of a sample--path solving the time--homogeneous saddle--node normal form \eqref{eq:saddle_node_normal_form} and the approximating OUP \eqref{eq:shifted_oup_sn} at parameter value $\mu_0=-1$ and additive noise level $D=5\cdot10^{-3}$.
+      Panels (a1, a3): sample--paths (black curves) of the respective initial value problems with long--run mean (red line) and standard deviation (dashed black lines) provided in \eqref{eq:oup_variance}.
+      Panels (a2, a4): empirical distribution (grey histograms) of the sample--paths with the stationary distribution (red curve) provided in \eqref{eq:boltzmann_distribution}.
+      Panels (b1, b3): convergence of the sample mean (black curve) to the mean \eqref{eq:oup_variance} of the stationary distribution (red line) in the long--run.
+      Panels (c1, c3): convergence of the sample variance (black curve) to the variance \eqref{eq:oup_variance} of the stationary distribution (red line) in the long--run.}
+    \label{fig:oup_approximation}
+\end{figure}
+
+As discussed in \S~\ref{sec:framework}, for any strictly negative value of $\mu$, the quadratic drift term has two equilibria $x_{\pm}(\mu)=\pm\sqrt{-\mu}$, which also correspond to the local minimum and local maximum of $V$ respectively.
 Let us assume that $X_t$ is a solution of the initial value problem \eqref{eq:ivp} for \eqref{eq:saddle_node_normal_form} starting at $X_0 = x_+(\mu_0)$ for some fixed $\mu_0\ll0$.
 Provided a finite time horizon $T>0$ and a relatively small noise intensity $D\ll1$, the solution of such initial value problem can be written as $X_t = x_+ + Z_t$, which decomposes the stochastic process $X_t$ into a constant, deterministic component $x_+$ and a time--homogeneous, random component $Z_t$.
 This decomposition allows us to describe the stochastic fluctuations of the solution around the stable equilibrium $x_+$ of the saddle--node normal form for a fixed but finite amount of time $T>0$.
 Thus, by expanding $f$ around $x_+(\mu_0)$, we find
 %
 \begin{equation}\label{eq:taylor_expansion}
-  f(X_t;\mu_0) = f\bigl(x_+(\mu_0);\mu_0\bigr) + Df\bigl(x_+(\mu_0);\mu_0\bigr)\bigl(X_t - x_+(\mu_0)\bigr) + o\bigr(|X_t - x_+(\mu_0)|\bigr),
+  f(X_t;\mu_0) = f\bigl(x_+(\mu_0);\mu_0\bigr) + Df\bigl(x_+(\mu_0);\mu_0\bigr)\bigl(X_t - x_+(\mu_0)\bigr) + o\bigl(|X_t - x_+(\mu_0)|\bigr),
 \end{equation}
 %
 where the first term on the right--hand side vanishes by definition.
@@ -217,20 +233,9 @@ for which the asymptotic mean and variance given by \eqref{eq:oup_variance}
   \E[X_t]\to\sqrt{-\mu_0}\quad \text{and} \quad \text{Var}[X_t]\to D/2\sqrt{-\mu_0}.
 \end{equation}
 %
-are attained by a sample--path in the long--run as shown by Monte Carlo simulations depicted in Figure~\ref{fig:oup_approximation}
-%
-\begin{figure}[!t]
-    \centering 
-    \includegraphics[keepaspectratio, width=\textwidth]{../figures/oup_approximation.pdf}
-    \caption{Comparison between the long--run statistics of a sample--path solving the time--homogeneous saddle--node normal form \eqref{eq:saddle_node_normal_form} and the approximating OUP \eqref{eq:shifted_oup_sn} at parameter value $\mu_0=-1$ and additive noise level $D=5\cdot10^{-3}$.
-      Panels (a1, a3): sample--paths (black curves) of the respective initial value problems with long--run mean (red line) and standard deviation (dashed black lines) provided in \eqref{eq:oup_variance}.
-      Panels (a2, a4): empirical distribution (gray histograms) of the sample--paths with the stationary distribution (red curve) provided in \eqref{eq:boltzmann_distribution}.
-      Panels (b1, b3): convergence of the sample mean (black curve) to the mean \eqref{eq:oup_variance} of the stationary distribution (red line) in the long--run.
-      Panels (c1, c3): convergence of the sample variance (black curve) to the variance \eqref{eq:oup_variance} of the stationary distribution (red line) in the long--run.}
-    \label{fig:oup_approximation}
-\end{figure}
+are attained by a sample--path in the long--run as shown by Monte Carlo simulations depicted in Figure~\ref{fig:oup_approximation}.
 
-Notice that \eqref{eq:sn_variance} provides a mathematical underpinning of using the increase in variance as a precurson of CSD.
+Notice that \eqref{eq:sn_variance} provides a mathematical underpinning of using the increase in variance as a precursor of CSD.
 As the saddle--node bifurcation is approached $\mu_0\to0$, which implies that $\text{Var}[X_t]\to+\infty$, providing the blow--up that justifies the adoption of the timeseries variance as an early--warning signal.
 
 \subsection{Large deviations theory}\label{subsec:ldt}
@@ -238,7 +243,7 @@ While in a sufficiently short temporal interval $T>0$ the fluctuations of a samp
 The probabilistic quantification of these rare events pertains to the \emph{theory of large deviations} largely developed in the $1960$s by Srinivasa Varadhan, Mark Freidlin and Alexander Wentzell.
 Here we introduce the fundamental aspects of the theory that are useful in the context of critical transitions whereby a rare event corresponds to the tipping point, i.e. a ``large deviation'' in the state of a sample path solving \eqref{eq:sde}.
 
-We start by specifing an initial condition $X_0=x\in \mathbb{R}$ for the one--dimensional initial value problem \eqref{eq:ivp} and a termination condition $X_T = y\in \mathbb{R}$ for some time horizon $T>0$.
+We start by specifying an initial condition $X_0=x\in \mathbb{R}$ for the one--dimensional initial value problem \eqref{eq:ivp} and a termination condition $X_T = y\in \mathbb{R}$ for some time horizon $T>0$.
 Let us then denote $\varphi(x,t)$ to be an absolutely continuous path connecting the initial condition $x$, i.e. $\varphi(x,0)=x$, to the termination condition, i.e. $\varphi(x,T)=y$.
 The probability of a sample path $X_t$ of the form \eqref{eq:ito_form} to follow such path $\varphi$ satisfies, in the small noise limit $D\to0$, a so--called \emph{large deviation principle} and it reads
 %
@@ -268,7 +273,7 @@ From \eqref{eq:ldp_equiv} then we get
   \mathbb{P}\biggl(\sup_{t\in[0,T]} |X_t - \varphi(x,t)|<\delta\biggr)=1,\quad\forall\delta>0,
 \end{equation*}
 %
-which means that the only sample path, in the deterministic case, out $x$ and terminating at $y$, is the unique solution $\varphi$ of the ordinary differential equation.
+which means that the only sample path, in the deterministic case, out of $x$ and terminating at $y$, is the unique solution $\varphi$ of the ordinary differential equation.
 In the stochastic case however, the probability for a sample path \eqref{eq:ito_form} to start at $x$ and hit the target $y$ at time $T$ contains contributions from all the paths $\varphi$ connecting $x$ to $y$.
 In the limit $D\to0$ the largest contributions thus come from those paths that minimize the rate functional in \eqref{eq:freidlin_wentzell} which, from calculus of variations, leads to the so--called \emph{Euler--Lagrange equations}
 %
@@ -276,7 +281,16 @@ In the limit $D\to0$ the largest contributions thus come from those paths that m
   \varphi(x,t) = \argmin_{\phi\in \mathcal{C}(\mathbb{R},[0,T])} S[\phi]\quad\iff\quad \frac{\delta S}{\delta\varphi} = \frac{d}{dt}\biggl(\frac{\partial L}{\partial\dot{\varphi}}\biggr) - \frac{\partial L}{\partial\varphi} = 0.
 \end{equation}
 %
-The solution of \eqref{eq:euler_lagrange_equations}, often referred to as the \emph{instanton}, is thus the most likely path for which the sample $X_t$ path connects $x$ to $y$ at time $T$.
+The solution of \eqref{eq:euler_lagrange_equations}, often referred to as the \emph{instanton}, is thus the most likely path for which the sample path $X_t$ connects $x$ to $y$ at time $T$.
+
+\begin{figure}[!t]
+    \centering 
+    \includegraphics[keepaspectratio, width=0.75\textwidth]{../figures/oup_ldt.pdf}
+    \caption{Panel (a): Monte Carlo simulations of an OUP (black curves) with no shift, unitary linear coefficient, initial condition $X_0=0$ and termination condition $X_{10}=1$, following the instanton  $\varphi(0,t)$ (red curve) over the linear path $\phi(0,t)$ (blue curve).
+      Panel (b): cost $S$ associated to both the instanton \eqref{eq:oup_instanton} and the linear path \eqref{eq:oup_linear_path} for different termination times $T$.
+      Panel (c): probability of the sample paths $X_t$ to follow the instanton or the linear path for different termination times $T$.}
+    \label{fig:oup_ldt}
+\end{figure}
 
 \subsubsection{The Ornstein--Uhlenbeck case}
 As an example that can be treated analytically, let us consider the OUP provided in \eqref{eq:oup} centered at $\tilde{x} = 0$ and with linear coefficient $\omega=1$.
@@ -289,7 +303,7 @@ The instanton solving \eqref{eq:euler_lagrange_equations} is given by
 %
 Notice that $\lim_{T\to\infty}S[\varphi]=y^2>0$.
 
-Conversely, let us consider the cost associate to a sample path, connecting $0$ to $y$ at time $T>0$, to follow a linear path
+Conversely, let us consider the cost associated to a sample path, connecting $0$ to $y$ at time $T>0$, to follow a linear path
 %
 \begin{equation}\label{eq:oup_linear_path}
   \phi(0,t) = y\, \frac{t}{T},\quad S[\phi] = \frac{y^2}{2T}\biggl(1 + T + \frac{T^{\,2}}{3}\biggr).
@@ -298,23 +312,14 @@ Conversely, let us consider the cost associate to a sample path, connecting $0$ 
 In this case $\lim_{T\to\infty}S[\phi]=+\infty$, which means that in the asymptotic limit, the linear path $\phi$ becomes increasingly unlikely to connect $0$ to $y$.
 
 This discrepancy in the long--run is depicted by the Monte Carlo trials reported in Figure~\ref{fig:oup_ldt}.
-%
-\begin{figure}[!t]
-    \centering 
-    \includegraphics[keepaspectratio, width=0.75\textwidth]{../figures/oup_ldt.pdf}
-    \caption{Panel (a): Monte Carlo simulations of an OUP (black curves) with no shift, unitary linear coefficient, initial condition $X_0=0$ and termination condition $X_{10}=1$, following the instanton  $\varphi(0,t)$ (red curve) over the linear path $\phi(0,t)$ (blue curve).
-      Panel (b): cost $S$ associated to both the instanton \eqref{eq:oup_instanton} and the linear path \eqref{eq:oup_linear_path} for different termination times $T$.
-      Panel (c): probability of the sample paths $X_t$ to follow the instanton or the linear path for different termination times $T$.}
-    \label{fig:oup_ldt}
-\end{figure}
 
 \subsubsection{The Langevin case and Kramers' formula}
-Another special case of large deviations in SDEs is the overdamped dynamics of praticles in a confining potential given by Langevin's equation of motion of the form \eqref{eq:langevin}.
+Another special case of large deviations in SDEs is the overdamped dynamics of particles in a confining potential given by Langevin's equation of motion of the form \eqref{eq:langevin}.
 This case is of pivotal importance for the applications in critical transitions as the rare events of tipping from a stable equilibrium over an unstable one, quantified probabilistically by large deviations theory, coincide with escapes of particles from the wells of the confining potential across their saddles. 
 
-Following the same framework adopted thus far, let us consider an initial value problem for a SDE in Langevin form, where a particle is initialized at a local minimum $X_0 = x_{+,1}$ of a potential $V(x)$.
+Following the same framework adopted thus far, let us consider an initial value problem for an SDE in Langevin form, where a particle is initialized at a local minimum $X_0 = x_{+,1}$ of a potential $V(x)$.
 Let us then assume that $V$ has an additional local minimum $x_{+,2}$, adjacent to $x_{+,1}$ and separated by a saddle $x_-$.
-To model critical transitions between steady--states in a metastable system using large deviations, we consider the termination condition $X_T=x_{+,2}$ and we therefore ask what instanton $\varphi$ will the overdamped particle follow to escape from $x_{+,1}$ to $x_{+,2}$ at time $T>0$.
+To model critical transitions between steady--states in a metastable system using large deviations, we consider the termination condition $X_T=x_{+,2}$ and we therefore ask what instanton $\varphi$ the overdamped particle will follow to escape from $x_{+,1}$ to $x_{+,2}$ at time $T>0$.
 From \eqref{eq:freidlin_wentzell}, the rate functional reads
 %
 \begin{equation}\label{eq:langevin_action}
@@ -325,9 +330,9 @@ From \eqref{eq:freidlin_wentzell}, the rate functional reads
   \end{aligned}
 \end{equation}
 %
-where in the second identify we have used the squared of a binomial $(a + b)^2 = (a - b)^2 + 4ab$, $\forall a,b\in \mathbb{R}$, in the third identity we have used the chain rule $\dot{V}(\varphi(x,t)) = \dot{\varphi}(x,t)V'(\varphi(x,t))$, and in the fourth identity we imposed the initial $\varphi(x,0)=x_{+,1}$ and termination condition $\varphi(x,T)=x_{+,2}$.
+where in the second identity we have used the square of a binomial $(a + b)^2 = (a - b)^2 + 4ab$, $\forall a,b\in \mathbb{R}$, in the third identity we have used the chain rule $\dot{V}(\varphi(x,t)) = \dot{\varphi}(x,t)V'(\varphi(x,t))$, and in the fourth identity we imposed the initial $\varphi(x,0)=x_{+,1}$ and termination condition $\varphi(x,T)=x_{+,2}$.
 
-Notice that the second term in \eqref{eq:langevin_action} only depend on the endpoints of the instanton $\varphi$, making it a constant over all the absolutely continuous paths $\phi$ connecting the initial and termination condition.
+Notice that the second term in \eqref{eq:langevin_action} only depends on the endpoints of the instanton $\varphi$, making it a constant over all the absolutely continuous paths $\phi$ connecting the initial and termination conditions.
 As a result, in order to minimize the rate functional $S[\varphi]$, one needs to minimize the first (integral) term.
 Since the two local minima $x_{+,1/2}$ are separated by a saddle $x_-$, every path $\phi$ connecting them has to climb uphill, from $x_{+,1}$ to $x_-$, before rolling downhill from $x_-$ to $x_{+,2}$.
 In the uphill leg, which we assume to occur in the time window $[0,\tau]$ the path $\varphi$ joining $x_{+,1}$ to $x_-$ is a time--reversed gradient flow, i.e. $\dot{\varphi}=V'(\varphi)$; in the downhill leg, which we assume to occur in the time window $[\tau,T]$, the path $\varphi$ joining $x_-$ to $x_{+,2}$ follows the gradient flow, i.e. $\dot{\varphi} = -V'(\varphi)$.
@@ -339,20 +344,20 @@ Splitting the first term in \eqref{eq:langevin_action}, and after trivial algebr
 %
 where we introduced the potential barrier $\Delta V\coloneqq V(x_-) - V(x_{+,1})$ separating the minimum $x_{+,1}$ at the starting well of $V$ from its saddle $x_-$.
 
-The large deviation principle \eqref{eq:larged_deviation_principle} is found in statistical mechanics in the form of Kramer's formula
+The large deviation principle \eqref{eq:larged_deviation_principle} is found in statistical mechanics in the form of Kramers' formula
 %
 \begin{equation}\label{eq:kramer_escape_formula}
   R_{K} = \frac{\sqrt{|V''(x_-)|V''(x_+)}}{2\pi}\exp\bigg(-\frac{\Delta V}{D}\bigg)\,,
 \end{equation}
 %
-which quantifies the rate at which particles escape across potential barriers when subject to Langevin's equation of motion \eqref{eq:langevin} and it is the the reciprocal of the escape time, usually referred to as the (mean) first exit time.
+which quantifies the rate at which particles escape across potential barriers when subject to Langevin's equation of motion \eqref{eq:langevin} and it is the reciprocal of the escape time, usually referred to as the (mean) first exit time.
 
 \section{Dynamical systems}\label{sec:dynamical_systems}
 In \S~\ref{sec:framework} we introduced the concepts of equilibria and linear stability of attractors in the dynamical systems sense for the deterministic limit of SDEs of the form \eqref{eq:sde}.
-We have also discussed how the collision, and subsequent annihilation, of a stable and unstable equilibrium is a generic characteristic of critical transitions, with the saddle--node normal form being the prototypical case for studying tipping points and the extracting precursors of CSD.
+We have also discussed how the collision, and subsequent annihilation, of a stable and unstable equilibrium is a generic characteristic of critical transitions, with the saddle--node normal form being the prototypical case for studying tipping points and extracting precursors of CSD.
 
-To show how a generic bifurcation--induced tipping event can be modeled using a saddle--node normal form, we first need to establish some sort of equivalence between different dynamical systems.
-Loosely speaking, by continuous--time dynamical system we mean an arbitraly large but finite set of parametrized ordinary differential equations of the form
+To show how a generic bifurcation--induced tipping event can be modelled using a saddle--node normal form, we first need to establish some sort of equivalence between different dynamical systems.
+Loosely speaking, by continuous--time dynamical system we mean an arbitrarily large but finite set of parametrized ordinary differential equations of the form
 %
 \begin{equation}\label{eq:dynamical_system}
   \dot{x} = f(x;\mu),
@@ -370,7 +375,7 @@ The equivalence in \eqref{eq:topological_equivalence} essentially establishes th
 Furthermore, the new dynamical system $\dot{y}=g(y)$ is qualitatively similar to $\dot{x} = f(x)$ as the equilibria of the latter are preserved in the former, alongside their stability, via the homeomorphism $h$.
 
 If one now considers a parametrized version of a dynamical system \eqref{eq:dynamical_system}, then the same reasoning regarding topological equivalence can now be applied in the context of bifurcations.
-In particular, suppose a one--dimensional parameter space (i.e. $p=1$) and consider two distinct parameter values $\mu_1,\mu_2\in\mathbb{R}$, $\mu_1<\mu_2$, then $f_1(x)\coloneqq f(x;\mu_1)\neq f(x;\mu_2)\eqqcolon f_2(x)$; if $f_1$ and $f_2$ are not topologically equivalent than we say that a bifurcation has occured at some point $\mu_c$ (called the \emph{bifurcation} or \emph{critical value}) in the parameter interval $[\mu_1,\mu_2]\subset\mathbb{R}$.
+In particular, suppose a one--dimensional parameter space (i.e. $p=1$) and consider two distinct parameter values $\mu_1,\mu_2\in\mathbb{R}$, $\mu_1<\mu_2$, then $f_1(x)\coloneqq f(x;\mu_1)\neq f(x;\mu_2)\eqqcolon f_2(x)$; if $f_1$ and $f_2$ are not topologically equivalent then we say that a bifurcation has occurred at some point $\mu_c$ (called the \emph{bifurcation} or \emph{critical value}) in the parameter interval $[\mu_1,\mu_2]\subset\mathbb{R}$.
 
 The notion of topological equivalence can thus be further generalized to parameter--dependent vector fields; suppose we have the following dynamical systems
 %
@@ -384,24 +389,24 @@ Then $f$ and $g$ are topologically equivalent if there exist a homeomorphism $q$
 \subsection{The saddle--node normal form}
 Of the many bifurcations that have been characterized in the past sixty years, the saddle--node bifurcation is the one that is of sole interest in this thesis as it is able to produce the bifurcation--induced critical transitions of interest in the many applications discussed throughout Chapter~\ref{chap:introduction}.
 
-The saddle--node bifurcation involves two equilibria, one stable and one unstable; when the two meet, for some critical value $\mu_c$ of the parameter of the vector field $f$, they collapse onto a non--hyperbolic equilibrium and vanish from the state space subsequentially.
+The saddle--node bifurcation involves two equilibria, one stable and one unstable; when the two meet, for some critical value $\mu_c$ of the parameter of the vector field $f$, they collapse onto a non--hyperbolic equilibrium and vanish from the state space subsequently.
 As it involves two equilibria of a vector field, which are localized regions of measure zero of the state space, the saddle--node bifurcation is a so--called \emph{local bifurcation}.
 
-Different systems, of different dimensionality, can undergo a saddle--node bifurcation involving different equilibria at differnt critical values.
-Nonetheless, the bifurcation diagrams of all these system will appear like folds locally to their saddle--node bifurcations; these folds look like the one depicted in Figure~\ref{fig:slow_fast_model} where the stable equilibrium $x_+(\mu)=\sqrt{-\mu}$ (blue curves) collides with the unstable equilibrium $x_-(\mu)=-\sqrt{-\mu}$ (red curves) at the critical value $\mu_c=0$.
+Different systems, of different dimensionality, can undergo a saddle--node bifurcation involving different equilibria at different critical values.
+Nonetheless, the bifurcation diagrams of all these systems will appear like folds locally to their saddle--node bifurcations; these folds look like the one depicted in Figure~\ref{fig:slow_fast_model} where the stable equilibrium $x_+(\mu)=\sqrt{-\mu}$ (blue curves) collides with the unstable equilibrium $x_-(\mu)=-\sqrt{-\mu}$ (red curves) at the critical value $\mu_c=0$.
 The shape of the fold, induced by the square root dependence of the equilibria involved in the bifurcation on the parameter $\mu$ is also generic as displayed in Figure~\ref{fig:bistable_saddle_node} for a bistable, one--dimensional system of the form
 %
 \begin{equation}\label{eq:bistable_saddle_node}
   \dot{x} = g(x;\nu) = \nu + x - x^3.
 \end{equation}
 %
-Note how both saddle--node bifurcations at parameter values $\nu_{c,1} = -2/3\sqrt{3}$, involving the stable $x_{+,2}$ (lower blue curve) and the unstable equilibrium $x_{-}$ (red curve), and $\nu_{c,2} = +2/3\sqrt{3}$, involving the stable $x_{+,1}$ (lower blue curve) and the unstable equilibrium $x_{-}$, display the same fold shape depicted in Figure~\ref{fig:slow_fast_model}.
+Note how both saddle--node bifurcations at parameter values $\nu_{c,1} = -2/3\sqrt{3}$, involving the stable $x_{+,2}$ (upper blue curve) and the unstable equilibrium $x_{-}$ (red curve), and $\nu_{c,2} = +2/3\sqrt{3}$, involving the stable $x_{+,1}$ (lower blue curve) and the unstable equilibrium $x_{-}$, display the same fold shape depicted in Figure~\ref{fig:slow_fast_model}.
 %
 \begin{figure}[!t]
     \centering 
     \includegraphics[keepaspectratio, width=\textwidth]{../figures/bistable_saddle_node.pdf}
     \caption{Bifurcation diagram of the equilibria (blue for stable branches and red for unstable branches) of the one--dimensional system \eqref{eq:bistable_saddle_node} showing two saddle--node bifurcations at distinct critical values $\nu_{c,1/2}=\mp2/3\sqrt{3}$.
-    The parameter range $[\mu_{c,1},\mu_{c,2}]$ identifies a region of bistability in which both attractors $x_{+,1}$ and $x_{+,2}$ are present in the state space; this gives rise to significant and interesting dynamics such as the presence of hystereses loops and, crucially for us, critical transitions between steady--states such as those depicted in Figure~\ref{fig:may_model}.}
+    The parameter range $[\nu_{c,1},\nu_{c,2}]$ identifies a region of bistability in which both attractors $x_{+,1}$ and $x_{+,2}$ are present in the state space; this gives rise to significant and interesting dynamics such as the presence of hysteresis loops and, crucially for us, critical transitions between steady--states such as those depicted in Figure~\ref{fig:may_model}.}
     \label{fig:bistable_saddle_node}
 \end{figure}
 %
@@ -411,14 +416,14 @@ For this reason, the system
   \dot{x} = f(x;\mu) = -\mu - x^2.
 \end{equation}
 %
-that generates the bifurcation diagram in Figure~\ref{fig:slow_fast_model} is particularly important to describe, generically, any saddle--node bifurcation encountered in the context of critical transition.
+that generates the bifurcation diagram in Figure~\ref{fig:slow_fast_model} is particularly important to describe, generically, any saddle--node bifurcation encountered in the context of critical transitions.
 The system given in \eqref{eq:saddle_node}, which we note being the deterministic limit of \eqref{eq:saddle_node_normal_form}, is known as the saddle--node (topological) normal form. 
-This means that any generic, one--dimensional dynamical system $\dot{x}=f(x;\mu)$ that undergoes a saddle--node bifurcation at the origin $x=0$ and critical value $\mu_c=0$, is topologically equivalent to \eqref{eq:saddle_node}, locally to its origin at least, under an appropriate change of coordinates and provided it satisfies a genericity $Df(0;0)=0$, nondegeneracy $\partial_{xx}^2f(0;0)\neq0$ and transversailty condition $\partial_{\mu}f(0;0)\neq0$.
+This means that any generic, one--dimensional dynamical system $\dot{x}=f(x;\mu)$ that undergoes a saddle--node bifurcation at the origin $x=0$ and critical value $\mu_c=0$, is topologically equivalent to \eqref{eq:saddle_node}, locally to its origin at least, under an appropriate change of coordinates and provided it satisfies a genericity $Df(0;0)=0$, nondegeneracy $\partial_{xx}^2f(0;0)\neq0$ and transversality condition $\partial_{\mu}f(0;0)\neq0$.
 This result (which is formally known as the \emph{fold} or \emph{saddle--node normal form theorem}) trivially extends to any one--dimensional system that undergoes a saddle--node bifurcation at a coordinate $x\neq0$ and critical parameter value $\mu_c\neq0$ via a trivial coordinate change as discussed above.
 
 As an example let us consider the bistable system \eqref{eq:bistable_saddle_node}, whose bifurcation diagram is depicted in Figure~\ref{fig:bistable_saddle_node}.
-First, we observe that at $\nu_{c,1/2}=\mp2/3\sqrt{3}$, the vector field vanishes at $x_{c,1/2}=\pm1/\sqrt{3}$ with vanishing Jacobian $Dg(x_{c,1/2};\nu_{c,1/2})=0$, thus satisfying the genericity condition; furhermore both the nondegeneracy $\partial_{xx}^2 g(x_{c,1/2};\nu_{c,1/2})=\mp2\sqrt{3}\neq0$ and transversality conditions $\partial_{\nu} g(x_{c,1/2};\nu_{c,1/2})=1\neq0$ hold, which allows us to conclude that $(x_{c,1/2},\nu_{c,1/2})$ are two saddle--node bifurcations for \eqref{eq:bistable_saddle_node}.
-Focusing on the leftmost bifurcation (the same results hold for the rightmost one $g$ is odd), let us introduce the shifted coordinate $y = h_{\nu}(x) = x-x_{c,2}$ and parameter $\mu = q(\nu) = \nu - \nu_{c,2}$ (note that both $h_{\nu}$ and $q$ are smooth transformations with smooth inverses).
+First, we observe that at $\nu_{c,1/2}=\mp2/3\sqrt{3}$, the vector field vanishes at $x_{c,1/2}=\pm1/\sqrt{3}$ with vanishing Jacobian $Dg(x_{c,1/2};\nu_{c,1/2})=0$, thus satisfying the genericity condition; furthermore both the nondegeneracy $\partial_{xx}^2 g(x_{c,1/2};\nu_{c,1/2})=\mp2\sqrt{3}\neq0$ and transversality conditions $\partial_{\nu} g(x_{c,1/2};\nu_{c,1/2})=1\neq0$ hold, which allows us to conclude that $(x_{c,1/2},\nu_{c,1/2})$ are two saddle--node bifurcations for \eqref{eq:bistable_saddle_node}.
+Focusing on the leftmost bifurcation (the same results hold for the rightmost one since $g$ is odd), let us introduce the shifted coordinate $y = h_{\nu}(x) = x-x_{c,2}$ and parameter $\mu = q(\nu) = \nu - \nu_{c,2}$ (note that both $h_{\nu}$ and $q$ are smooth transformations with smooth inverses).
 Rewriting \eqref{eq:bistable_saddle_node} in the shifted variables reads
 %
 \begin{equation}\label{eq:shifted_saddle_node}
@@ -429,7 +434,97 @@ Rewriting \eqref{eq:bistable_saddle_node} in the shifted variables reads
   \end{aligned}
 \end{equation}
 %
-where at the first line we used the identity $\nu_{c,2} = -x_{c,2} + x_{c,2}^3$ and the genericity condition $1 - 3 x_{c,2}=0$ provided by the vanishing Jacobian, while at the second line we simply rescaled the coordinates $(y,\mu)\mapsto(\sqrt{3}y,-\sqrt{3}\mu)$.
-Since dropping the cubic term in \eqref{eq:shifted_saddle_node} does not affect the local behaviour of $g$ near its equilibria, the system is now reduced in a saddle--node normal form \eqref{eq:saddle_node}.
+where at the first line we used the identity $\nu_{c,2} = -x_{c,2} + x_{c,2}^3$ and the genericity condition $1 - 3 x_{c,2}^2=0$ provided by the vanishing Jacobian, while at the second line we simply rescaled the coordinates $(y,\mu)\mapsto(\sqrt{3}y,-\sqrt{3}\mu)$.
+Since dropping the cubic term in \eqref{eq:shifted_saddle_node} does not affect the local behaviour of $g$ near its equilibria, the system is now reduced to a saddle--node normal form \eqref{eq:saddle_node}.
 
 \subsection{Geometric singular perturbation theory}\label{subsubsec:gspt}
+The autonomous saddle--node normal form \eqref{eq:saddle_node} prescribes the fundamental model, locally to the bifurcation, upon which critical transitions and CSD--based indicators are studied.
+Its stochastic variant \eqref{eq:saddle_node_normal_form} enables noise--induced critical transitions, out of the basin of attraction of the stable equilibrium and across the critical threshold of the unstable equilibrium, which, according to large deviations theory, occur at a rate that is exponentially rarer the further the system is from the saddle--node bifurcation.
+Therefore, to study bifurcation--induced critical transitions in saddle--node systems, one needs to consider the nonautonomous extension of \eqref{eq:saddle_node} in which the stable equilibrium is slowly driven through the fold.
+
+Due to the square root dependence of the equilibria $x_{+/-}(\mu)=\pm\sqrt{-\mu}$ of the saddle--node normal form on the bifurcation parameter $\mu\leq0$, the most straightforward way of embedding \eqref{eq:saddle_node} in a nonautonomous framework is to let the bifurcation parameter change linearly over time, starting from a value $\mu_0\ll0$ sufficiently far from the critical value $\mu_c=0$.
+This leads to the slow--fast dynamical system
+%
+\begin{equation}\label{eq:slow_fast_deterministic}
+  \begin{aligned}
+      \dot{x} &= -\mu - x^2 , \\
+    \dot{\mu} &= \varepsilon,
+  \end{aligned}
+\end{equation}
+%
+where $0<\varepsilon\ll1$ is a timescale separation quantity that dictates how slow the (linear) ramping $\mu(t)=\mu_0 + \varepsilon t$ of the bifurcation parameter occurs with respect to the evolution of the state $x(t)$.
+The slow--fast formulation \eqref{eq:slow_fast_deterministic}, which is the deterministic limit of \eqref{eq:slow_fast}, can be either interpreted as a nonautonomous, one--dimensional system of the form
+%
+\begin{equation*}
+  \dot{x}(t) = -\mu_0 -\varepsilon t - x^2(t),
+\end{equation*}
+%
+or (as written in its current form) as an augmented two--dimensional, autonomous system in which the bifurcation parameter $\mu$ is treated as a state variable alongside $x$.
+It is advantageous for our purposes to have the slow--fast saddle--node normal form written in the latter form \eqref{eq:slow_fast_deterministic} as it enables the study of its dynamics under the lens of \emph{geometric singular perturbation theory}.
+
+Developed in the late $1970$s by Neil Fenichel, the theory considers ordinary differential equations in which the state variables evolve under substantially different timescales. 
+Considering a timescale separation constant $0<\varepsilon\ll1$, these systems are usually written as
+%
+\begin{equation}\label{eq:fast_timescale}
+  \begin{aligned}
+    \frac{dx}{dt} &= f(x,y),\\
+    \frac{dy}{dt} &= \varepsilon g(x,y),
+  \end{aligned}
+\end{equation}
+%
+where $x\in \mathbb{R}^{d}$ collects the \emph{fast variables} and $y\in \mathbb{R}^{b}$ collects the \emph{slow variables}.
+System \eqref{eq:fast_timescale} is said to be written in the \emph{fast timescale} $t$; if we define a \emph{slow timescale} $s\coloneqq \varepsilon t$ then we can rewrite the slow--fast system as
+%
+\begin{equation}\label{eq:slow_timescale}
+  \begin{aligned}
+    \varepsilon\frac{dx}{ds} &= f(x,y),\\
+               \frac{dy}{ds} &= g(x,y).
+  \end{aligned}
+\end{equation}
+%
+The particularity of switching between the fast \eqref{eq:fast_timescale} and the slow timescale \eqref{eq:slow_timescale} is that it allows us to view the slow--fast system not just as any coupled system of differential equations, but rather as a small perturbation of a much simpler object to study.
+
+Such an object is obtained by considering the \emph{singular limit} $0<\varepsilon\to0$ of both \eqref{eq:fast_timescale}--\eqref{eq:slow_timescale}, which yields the fast--subsystem
+%
+\begin{equation}\label{eq:fast_subsystem}
+  \begin{aligned}
+     \frac{dx}{dt} &= f(x,y),\\
+     \frac{dy}{dt} &= 0,
+  \end{aligned}
+\end{equation}
+%
+and the slow--subsystem
+%
+\begin{equation}\label{eq:slow_subsystem}
+  \begin{aligned}
+                 0 &= f(x,y),\\
+     \frac{dy}{ds} &= g(x,y).
+  \end{aligned}
+\end{equation}
+%
+respectively.
+The fast subsystem \eqref{eq:fast_subsystem} (often called the \emph{layer problem}) is simply a reduced--order set of (fast) ordinary differential equations at fixed parameter values $y=y_0\in\mathbb{R}^{d}$ and its dynamics is solved according to the canonical theory of dynamical systems.
+The slow subsystem \eqref{eq:slow_subsystem} on the other hand (often called the \emph{reduced problem}) is a set of algebraic--differential equations.
+The zero set of the (fast) vector field $f$, written formally as
+%
+\begin{equation}\label{eq:critical_manifold}
+  M_0 =\{(x,y)\in \mathbb{R}^{d+b} \;:\; f(x,y)=0\}, 
+\end{equation}
+%
+is an important geometric object in the state space of the slow--fast system and it is known as the \emph{critical manifold} of \eqref{eq:slow_subsystem}.
+When viewed from the perspective of the fast subsystem \eqref{eq:fast_subsystem}, the critical manifold \eqref{eq:critical_manifold} is the graph of the bifurcation diagram of equilibria of $f$ at different parameter values $y$; conversely however, when viewed from the perspective of the slow subsystem \eqref{eq:slow_subsystem}, the same object describes a set of initial conditions that evolve slowly according to $dy/ds = g(h_0(y),y)$, where $h_0:\mathbb{R}^{b}\to \mathbb{R}^{d}$ satisfies the implicit function theorem.
+
+This apparent dichotomy is resolved by realizing that the fast and slow subsystems are approximations of the general flow induced by the slow--fast system \eqref{eq:fast_timescale} when $\varepsilon$ is turned back on.
+In particular, if $M_0$ is normally hyperbolic, which is true if and only if $\Bigl\{\mathfrak{Re}\bigl[\operatorname{Spec}(Df(x,y))\bigr] = 0\Bigr\} = \emptyset$ for any point $(x,y)\in M_0$, then it persists as a family of \emph{perturbed slow manifolds} $M_{\varepsilon}$ for sufficiently small $\varepsilon$.
+The existence of these slow manifolds (commonly known as Fenichel's first theorem), allows us to decompose the full slow--fast flow into fast components (transverse to $M_{\varepsilon}$) and slow components (along $M_{\varepsilon}$, which itself lies at $O(\varepsilon)$ from $M_0$).
+
+This behaviour is clearly depicted, for the saddle--node normal form, by the orange curve in Figure~\ref{fig:slow_fast_model}(b); in particular we observe that such solution slowly tracks the stable branch of the bifurcation diagram, depicted by the blue curve, which coincides with the critical manifold $M_0$ for that particular system.
+This flow is approximated by the three solutions (two fast, one slow) connected in panel (a) of the same figure, depicted as the grey curves.
+We conclude that the solutions of the slow--fast saddle--node normal form \eqref{eq:slow_fast_deterministic} adiabatically track a stable slow manifold
+%
+\begin{equation*}
+  M_{\varepsilon} = \bigl\{(x,\mu)\in \mathbb{R}^{2}\;:\;x=\sqrt{-\mu}\bigl(1+O(\varepsilon)\bigr),\,\mu<0\bigr\},
+\end{equation*}
+%
+until the saddle--node bifurcation of the underlying layer problem, at which point the trajectory lies at a distance of order $\varepsilon^{-1/3}$ and diverges to $-\infty$ after a delay of order $\varepsilon^{-2/3}$.
+These results are part of what is commonly known as the \emph{dynamic saddle--node bifurcation}.

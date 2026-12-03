@@ -31,7 +31,15 @@
 \renewcommand\baselinestretch{1.2}
 \clubpenalty=10000
 \widowpenalty=10000
-\raggedbottom
+\everydisplay\expandafter{\the\everydisplay       % restore stretch/shrink of equation spacing (setspace makes it rigid)
+  \advance\abovedisplayskip      \z@ \@plus3.6\p@ \@minus8.4\p@
+  \advance\belowdisplayskip      \z@ \@plus3.6\p@ \@minus8.4\p@
+  \advance\abovedisplayshortskip \z@ \@plus3.6\p@
+  \advance\belowdisplayshortskip \z@ \@plus4.2\p@ \@minus3.6\p@}
+\flushbottom                                                    % all pages end at the same height
+\normalsize
+\setlength{\textheight}{\dimexpr\topskip+35\baselineskip\relax} % text area of exactly 36 lines
+\setlength{\textfloatsep}{20pt plus 1fil minus 4pt}             % leftover space goes below a top figure
 
 % Blank pages inserted by \cleardoublepage get no header
 \renewcommand{\cleardoublepage}{\clearpage\if@twoside\ifodd\c@page\else
@@ -60,6 +68,7 @@
 \DeclareFieldFormat*{titlecase}{\MakeSentenceCase{#1}}
 \DeclareNameAlias{author}{family-given}
 \renewbibmacro{in:}{}
+\AtBeginBibliography{\flushbottom}
 
 % --------------------------------------------------------------- Hyperref ----
 \RequirePackage[unicode=true]{hyperref}

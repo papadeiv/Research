@@ -1,19 +1,19 @@
 \emph{The content presented in this chapter is adapted from the published manuscript \cite{Papapicco2027a}.}
 \vspace{1cm}
 
-In this chapter we address the first of the two research themes of the thesis; the lack of universal interpretability of early--warning signals across systems of different scale and nature.
-We detect CSD in timeseries by exploiting a large deviation principle of the rare, noise--induced escapes, of solutions out of the basin of attraction of stable equilibria; in practice, the proposed measure is a modified version of Kramer's escape formula \eqref{eq:kramer_escape_formula}.
-After showing the universal scaling of the new early--warning signal, we construct a pipeline that computationally extract such quantity from the timeseries by means of parameter estimation of the confining potential.
+In this chapter we address the first of the two research themes of the thesis: the lack of universal interpretability of early--warning signals across systems of different scale and nature.
+We detect CSD in timeseries by exploiting a large deviation principle of the rare, noise--induced escapes of solutions out of the basin of attraction of stable equilibria; in practice, the proposed measure is a modified version of Kramers' escape formula \eqref{eq:kramer_escape_formula}.
+After showing the universal scaling of the new early--warning signal, we construct a pipeline that computationally extracts such quantity from the timeseries by means of parameter estimation of the confining potential.
 
 \section{Formulation of the early--warning signal}\label{sec:formulation_ews}
-Among the many EWS that have been proposed in the literature, the increase in variance has been the most popular.
-Its success primarly stems from a relative simplicity in computation and a relative robustness in detecting CSD.
+Among the many early--warning signals that have been proposed in the literature, the increase in variance has been the most popular.
+Its success primarily stems from a relative simplicity in computation and a relative robustness in detecting CSD.
 The major drawback of using the increase in variance is, however, its lack of interpretability.
 As discussed in the introduction, numerical values of the variance of a sample fail to provide useful interpretation if one does not have access to a baseline value for the system when at a safe distance from the bifurcation--induced tipping.
 
-In this section we show that a modified version of Kramer's escape formula solves this issue by providing an interpretable early--warning signal.
-Let us consider a saddle--node normal formal perturbed by small, additive noise \eqref{eq:saddle_node_normal_form}. 
-As discussed in \S~\ref{subsec:ldt}, for any $\mu\ll0$, the large deviation principle provided by Kramer's formula \eqref{eq:kramer_escape_formula} holds.
+In this section we show that a modified version of Kramers' escape formula solves this issue by providing an interpretable early--warning signal.
+Let us consider a saddle--node normal form perturbed by small, additive noise \eqref{eq:saddle_node_normal_form}. 
+As discussed in \S~\ref{subsec:ldt}, for any $\mu\ll0$, the large deviation principle provided by Kramers' formula \eqref{eq:kramer_escape_formula} holds.
 In this regime, the two wells of the potential are well separated and thus the local minimum (stable equilibrium) $x=x_+$ is much deeper than the local maximum (unstable equilibrium) $x=x_{-}$.
 In other words, far from the bifurcation the potential barrier $\Delta V = V(x_-) - V(x_+) \gg 0$.
 Conversely, as the saddle--node bifurcation is approached, the stable equilibrium $x=x_+$ and the unstable equilibrium $x=x_-$ of the system become closer, resulting in the potential barrier reducing, which implies that $\Delta V\to0$.
@@ -30,13 +30,13 @@ Based on this scaling, we can easily conclude that the modified large deviation 
 %
 Notice that \eqref{eq:escape_ews} is obtained from \eqref{eq:kramer_escape_formula} by removing the curvature-dependent prefactor $\sqrt{|V''(x_-)|V''(x_+)}/2\pi$ and setting $D=1$ in the argument of the exponential.
 Removing the prefactor guarantees that the modified formulation \eqref{eq:escape_ews} increases monotonically as $\mu\to0$.
-Conversely, the prefactor in \eqref{eq:kramer_escape_formula} makes Kramer's formula initially increase away from zero, before reaching a maximum and then decreasing back to zero at the bifurcation $\mu=0$ (see Figure~\ref{fig:kramers_formula}(c)).
+Conversely, the prefactor in \eqref{eq:kramer_escape_formula} makes Kramers' formula initially increase away from zero, before reaching a maximum and then decreasing back to zero at the bifurcation $\mu=0$ (see Figure~\ref{fig:kramers_formula}(c)).
 %
 \begin{figure}[t]
     \centering 
     \includegraphics[keepaspectratio, width=\textwidth]{../figures/kramers_formula.pdf}
-    \caption{Comparison of the the noise--dependent exponential term of the escape early--warning signal $R(\mu)$ (panel (a)) and Kramer's escape rate $R_K$ (panel (c)) at different values of $D$ (colorbar on the right).
-            The prefactor term of Kramer's escape rate (panel (b)) is independent on $D$ and thus shown by a single black curve.}
+    \caption{Comparison of the noise--dependent exponential term of the escape early--warning signal $R(\mu)$ (panel (a)) and Kramers' escape rate $R_K$ (panel (c)) at different values of $D$ (colorbar on the right).
+            The prefactor term of Kramers' escape rate (panel (b)) is independent of $D$ and thus shown by a single black curve.}
     \label{fig:kramers_formula}
 \end{figure}
 %
@@ -52,21 +52,21 @@ In Figure~\ref{fig:escape_ews} we depict the monotonic increase of \eqref{eq:esc
 \begin{figure}[!t]
 	      \centering
 	      \includegraphics[keepaspectratio, width=\textwidth]{figures/escape_ews.pdf}
-        \caption{(Panel (a)) Bifurcation diagram May's model of ecosystem collapse with the state $x$ (vegetation biomass) degrading as the forcing parameter $\mu$ (grazing rate) is increased. 
-          Branches of stable equilibria ($x=x_{+,1}$ and $x={+,2}$) are in blue while the unstable branch ($x=x_-$) is in red; the region of bistability, bounded by two saddle--node bifurcations bifurcations, is shaded in gray.
+        \caption{(Panel (a)) Bifurcation diagram of May's model of ecosystem collapse with the state $x$ (vegetation biomass) degrading as the forcing parameter $\mu$ (grazing rate) is increased. 
+          Branches of stable equilibria ($x=x_{+,1}$ and $x=x_{+,2}$) are in blue while the unstable branch ($x=x_-$) is in red; the region of bistability, bounded by two saddle--node bifurcations, is shaded in grey.
         (Panels (b1-b5)) Different configurations of the potential $V(x;\mu) = -\frac{x^2}{2} + \frac{x^3}{30} + \mu\big(x - \arctan(x)\big)$ at different parameter values (ticks of the horizontal axes of panels (a) and (c)). 
         (Panel (c)) Modified escape early--warning signal \eqref{eq:escape_ews} computed out of the potential $V(x;\mu)$ between the stable state $x_{+,1}$ and the saddle $x_-$ within the bistability region.}
         \label{fig:escape_ews}
 \end{figure}
 %
-The region of bistability (depicted by the gray area in Figure~\ref{fig:escape_ews} (a,c)) is bounded by two saddle--node bifurcations at $\mu_1$ and $\mu_2>\mu_1$.
+The region of bistability (depicted by the grey area in Figure~\ref{fig:escape_ews} (a,c)) is bounded by two saddle--node bifurcations at $\mu_1$ and $\mu_2>\mu_1$.
 The earlier saddle--node bifurcation at $\mu=\mu_1$ involves the (unhealthy) stable equilibrium $x=x_{+,2}$ and the unstable saddle $x=x_-$ while the later saddle--node bifurcation at $\mu=\mu_2$ involves the (healthy) stable equilibrium $x=x_{+,1}$ and the same saddle $x_-$.
 This bifurcation sequence is reflected in the shape of the potential $V$ shown at a number of parameter slices in Figure~\ref{fig:escape_ews} (b1-b5), wherein the local maximum $x_-$ and the local minima $x_{+,1/2}$ correspond to the unstable and stable equilibria in Figure~\ref{fig:escape_ews} (a), respectively.
 Outside the shaded region (i.e. $\mu<\mu_1$ or $\mu>\mu_2$, e.g. Figure~\ref{fig:escape_ews} (b1,b2,b5)) only one stable equilibrium exists (either $x_{+,1}$ or $x_{+,2}$), the potential $V$ has one global minimum and no local maxima and thus the modified escape early--warning \eqref{eq:escape_ews} is undefined.
 Conversely, inside the shaded region (i.e. $\mu_1<\mu<\mu_2$, e.g. Figure~\ref{fig:escape_ews} (b3,b4)) the potential $V$ has two minima $x_{+,1/2}$ and one local maximum $x_-$, meaning that the modified escape early--warning signal \eqref{eq:escape_ews} can be computed (e.g. Figure~\ref{fig:escape_ews} (c)).
 
 Notice that $R(\mu)$ increases monotonically with $\mu$, with its minimum being at $\mu=\mu_1$ and its maximum being at $\mu=\mu_2$.
-Therefore, by identifing the subset of the parameter space $\mathbb{R}$ such that $\Delta V$ has range $[0,+\infty)$, we associate to $R(\mu)$ the intepretation of the likelihood of a tipping event to occur.
+Therefore, by identifying the subset of the parameter space $\mathbb{R}$ such that $\Delta V$ has range $[0,+\infty)$, we associate to $R(\mu)$ the interpretation of the likelihood of a tipping event to occur.
 %
 \section{Estimation of the early--warning signal}\label{sec:estimation_ews}
 Figure~\ref{fig:escape_ews} shows that $R(\mu)$ can be used as an interpretable early--warning signal whenever the potential $V$ of a gradient system is known which, in most cases, it is not.
@@ -75,22 +75,22 @@ In order for our proposed, interpretable early--warning signal to be applicable 
 
 Since the modified escape rate \eqref{eq:escape_ews} depends on the bifurcation parameter $\mu$ through the potential barrier $\Delta V$ between the observed steady-state $x_+$ and an unknown unstable equilibrium $x_-$, our aim for this section is to estimate such quantity from a single timeseries.
 To do so we must be able to approximate the local shape of the potential $V(x;\mu)$ between $x_+$ and $x_-$.
-The inference of the polynomial coefficients of the potential $V$ is, at its core, a parameter estimation problem of the deterministic drift of a SDE given a sequence of its realizations.
+The inference of the polynomial coefficients of the potential $V$ is, at its core, a parameter estimation problem of the deterministic drift of an SDE given a sequence of its realizations.
 This is a well-established problem in statistical inference \cite[Ch. 11, p. 234]{Sarkka2019}; in the following we briefly formulate the setup for such problem and redirect interested readers to \cite{Nielsen2000, Sorensen2004, Craigmile2022} for comprehensive reviews.
 %
 \subsection{Problem formulation}\label{subsec:formulation}
 A standard technique to infer the parameters of a stochastic model of the form \eqref{eq:sde}, using its solutions, is maximum likelihood estimation (MLE).
 Suppose our sample $\mathcal{X}=\{X_{n}\}_{n=0,1,\dots,N}$ is made of $N+1$ observations of the sample path solving \eqref{eq:sde} from time $t=0$ to time $t=T$.
 Suppose also that each observation is sampled at homogeneous frequency of time intervals $\Delta t = T/N$.
-As established in \S~\ref{subsec:markov_processes} this It\^{o} process is a Markov process which means that the transition probability density to a future state $X_{t+1}$, at any time $t$, solely depends on the current state $X_{t}$ rather than the entire history $\mathcal{X}$.
-As a result of this property, the joint distribution of the sample factorises into the transition probability densities as in \eqref{eq:joint_distribution}, which allows us to define the likelihood of $\mathcal{X}$ to be
+As established in \S~\ref{subsec:transition_probabilities} this It\^{o} process is a Markov process which means that the transition probability density to a future state $X_{t+1}$, at any time $t$, solely depends on the current state $X_{t}$ rather than the entire history $\mathcal{X}$.
+As a result of this property, the joint distribution of the sample factorizes into the transition probability densities as in \eqref{eq:markov_property}, which allows us to define the likelihood of $\mathcal{X}$ to be
 \begin{equation}\label{eq:likelihood_function}
         \mathcal{L}(\theta|\mathcal{X}) := p(X_{0}|\theta)\prod_{n=1}^{N-1}p(X_{n+1}|X_{n},\theta)\,,
 \end{equation}
 %
 parametrized by $\theta\in\mathbb{R}^p$.
 By maximizing \eqref{eq:likelihood_function} one finds the most likely set of parameters $\theta^{*}$, for a family of transition densities $p(x|\theta)$, to have generated the observations $\mathcal{X} = \{X_{n}\}_{n=0,\dots,N}$.
-Notably one reformulates this problem in the minimization of the inverse log-likelihood instead
+Notably one reformulates this problem as the minimization of the inverse log-likelihood instead
 %
 \begin{equation}\label{eq:inv_log_likelihood}
         \ell(\theta|\mathcal{X}) = -\log\mathcal{L}(\theta|\mathcal{X}) \approx -\sum_{n=1}^{N-1}\log p(X_{n+1}|X_{n},\theta) \,,
@@ -102,48 +102,48 @@ as this does not change the stationary point in the search space
         \theta^{*}(\mathcal{X}) = \argmax_{\theta\in \mathbb{R}^{p}}\mathcal{L}(\theta|\mathcal{X}) = \argmin_{\theta\in \mathbb{R}^{p}}\ell(\theta|\mathcal{X})\,.
 \end{equation}
 %
-Notice that in \eqref{eq:inv_log_likelihood} we approximate the inverse log-likelihhod by ignoring the conditional probability of the deterministic initial condition $X_{0}$ as this term is negligible compared to the sum of the log-likelihoods of the stochastic observations. 
-The optimization problem \eqref{eq:inv_log_likelihood} requires the knowledge of the transition density $p(X_{n+1}|X_{n},\theta)$, which, for a SDE of the form \eqref{eq:sde}, is goverened by the Fokker-Plank equation \eqref{eq:fpe}.
+Notice that in \eqref{eq:inv_log_likelihood} we approximate the inverse log-likelihood by ignoring the conditional probability of the deterministic initial condition $X_{0}$ as this term is negligible compared to the sum of the log-likelihoods of the stochastic observations. 
+The optimization problem \eqref{eq:inv_log_likelihood} requires the knowledge of the transition density $p(X_{n+1}|X_{n},\theta)$, which, for an SDE of the form \eqref{eq:sde}, is governed by the Fokker-Planck equation \eqref{eq:fpe}.
 
 \subsection{Time-invariant approximation}\label{subsec:approximation_oup}
 In the specific case of slow-fast systems of the form \eqref{eq:slow_fast}, the computation of the transition density, despite not being tractable analytically, can be approximated.
 Specifically, in the singular limit $\varepsilon\to0$ the (linear) ramp of the forcing parameter is much slower than the timescale of the evolution for the state variable. 
 This means that the time-varying solution of the Fokker--Planck equation \eqref{eq:fpe} can be reasonably approximated with a time-invariant density $p(x|\theta)\approx p(x,t|\theta)$ by neglecting the (partial) time derivative $\partial_{t}p\approx0$.
-As established in \S~\ref{subsec:fpe}, thies yields the Boltzmann-like equilibrium distribution \eqref{eq:boltzmann_distribution} and thus, in principle, one can use it as the transition density in the optimization problem \eqref{eq:mle}.
+As established in \S~\ref{subsec:transition_probabilities}, this yields the Boltzmann-like equilibrium distribution \eqref{eq:boltzmann_distribution} and thus, in principle, one can use it as the transition density in the optimization problem \eqref{eq:mle}.
 
 \begin{figure}[t]
     \centering 
     \includegraphics[keepaspectratio, width=\textwidth]{./figures/oup_mle.pdf}
-    \caption{Distribution of the MLE of the parameters $\theta^* = (\omega^*, \tilde{x}^*, D^*)$ from an ensemble of $10{,}000$ sample paths solving \eqref{eq:oup} for two different configurations of the potential $V(x) = \omega(\tilde{x} - x)^{2}$: a deep, strongly confining well with $\omega = 10$ (panel (a4)) and; a shallow well with $\omega = 0.5$ (panel (b4)).
+    \caption{Distribution of the MLE of the parameters $\theta^* = (\omega^*, \tilde{x}^*, D^*)$ from an ensemble of $10{,}000$ sample paths solving \eqref{eq:oup} for two different configurations of the potential $V(x) = \omega(\tilde{x} - x)^{2}$: a deep, strongly confining well with $\omega = 10$ (panel (a4)) and a shallow well with $\omega = 0.5$ (panel (b4)).
             In each of the panels (a1-a3) and (b1-b3) the true value of the parameter is reported (blue line).}
     \label{fig:oup_mle}
 \end{figure}
 %
-As an example of the applicability of this workflow, let us consider the simplified case of an Ornstein-Uhlenbeck process \eqref{eq:oup} with linear coefficient $\omega > 0$ and shift $\tilde{x} > 0$.
-By denoting $\theta=(\omega,\tilde{x},D)$ to be our parameter vector, we setup a MLE problem in which the (limiting) Gaussian distribtion of the process is given by \eqref{eq:oup_distribution} with quadratic potential $V(x) = \omega(\tilde{x} - x)^{2}$.
+As an example of the applicability of this workflow, let us consider the simplified case of an OUP \eqref{eq:oup} with linear coefficient $\omega > 0$ and shift $\tilde{x} > 0$.
+By denoting $\theta=(\omega,\tilde{x},D)$ to be our parameter vector, we set up an MLE problem in which the (limiting) Gaussian distribution of the process is given by \eqref{eq:oup_distribution} with quadratic potential $V(x) = \omega(\tilde{x} - x)^{2}$.
 For large enough values of the linear coefficient $\omega$, the solution of this MLE problem has been shown to be asymptotically normal \cite{Sahalia2002}, as demonstrated in Figure~\ref{fig:oup_mle} (a1-a3).
 When $\omega\to0$ however, the distribution of $\omega^*$ becomes skewed towards larger values (see Figure~\ref{fig:oup_mle} (b1)). 
 On top of this, the standard deviation of the distribution of the estimated shift $\tilde{x}^*$ increases (see Figure~\ref{fig:oup_mle} (b2)), yielding an overall less accurate estimation.
-Recall from \S~\ref{subsec:oup}, that we can approximate the equilibrium sample path of a saddle--node normal form \eqref{eq:saddle_node_normal_form} using an Ornstein--Uhlenbeck process of the form \eqref{eq:oup_sn}, with the mapping $\omega\mapsto J(\mu) = -2\sqrt{-\mu}$ and $\tilde{x}\mapsto x_+(\mu) = \sqrt{-\mu}$.
-We can thus conclude that, since $\omega\to0$ as $\mu\to0$, the MLE of a system, slowly driven through a saddle--node tipping, using the stationary distribution of the Ornstein-Uhlenbeck process decreases in accuracy as the bifurcation is approached.
+Recall from \S~\ref{subsec:oup}, that we can approximate the equilibrium sample path of a saddle--node normal form \eqref{eq:saddle_node_normal_form} using an OUP of the form \eqref{eq:oup_sn}, with the mapping $\omega\mapsto J(\mu) = -2\sqrt{-\mu}$ and $\tilde{x}\mapsto x_+(\mu) = \sqrt{-\mu}$.
+We can thus conclude that, since $\omega\to0$ as $\mu\to0$, the MLE of a system, slowly driven through a saddle--node tipping, using the stationary distribution of the OUP decreases in accuracy as the bifurcation is approached.
  
 \subsection{Euler-Maruyama approximation}\label{subsec:approximation_em}
-A desirable property of an early--warning signal is that its prediction becomes more accurate and reliable when the monitored system is in a proximity of the critical transition.
-Conversly in fact, an early--warning signal that becomes less accurate when the system is close to tipping will systematically fail to detect CSD, which has arguably more catastrophic implications than providing spurious warnings.
-Estimating the likelihood of tipping events using the Ornstein--Uhlenbeck process, as described above, achieves the opposite of this, as its accuracy decreases the closer the sample path is to the saddle--node bifurcation.
+A desirable property of an early--warning signal is that its prediction becomes more accurate and reliable when the monitored system is in the proximity of the critical transition.
+Conversely in fact, an early--warning signal that becomes less accurate when the system is close to tipping will systematically fail to detect CSD, which has arguably more catastrophic implications than providing spurious warnings.
+Estimating the likelihood of tipping events using the OUP, as described above, achieves the opposite of this, as its accuracy decreases the closer the sample path is to the saddle--node bifurcation.
 In this section we overcome such limitation by using an alternative approach to MLE.
 
 As anticipated at the beginning of the section, we want to infer the likelihood of a bifurcation--induced tipping by approximating the local shape of the confining potential so that the modified escape rate $R(\mu)$ can be computed.
 The minimum model that we can fit to a timeseries, that is assumed to be a sample path of a Langevin equation \eqref{eq:langevin}, is that of a cubic polynomial $V(x;\theta) = \sum_{k=1}^{3}\theta_{k}x^{k}$ with real coefficients $\theta=(\theta_{1},\theta_{2},\theta_{3})$.
 While different choices are available, a cubic polynomial is minimal in the sense that it allows for the presence of one local minimum $x_+$ and one local maximum $x_-$ (from which $\Delta V = V(x_-) - V(x_+)$ can be computed) without inflating the dimensionality of the search space.
-In other words, we fit a cubic polynomial to a timeseries because that is the model of a saddle--node normal form, which is ultimately the modeling goal for replicating (and forecasting) critical transitions via CSD.
+In other words, we fit a cubic polynomial to a timeseries because that is the model of a saddle--node normal form, which is ultimately the modelling goal for replicating (and forecasting) critical transitions via CSD.
 
 A number of computational methods to approximate the stationary density $p(x)$ are available \cite{Pedersen1995, Jensen2002, Sahalia2002}.
 Conversely, other techniques have been devised that do not rely on the numerical approximation of the transition density such as the generalized method of moments \cite{Hansen1982}, Markov chain Monte-Carlo algorithms \cite{Roberts2001,Alexander2005} and quasi--maximum likelihood regressions \cite{Castelle1986, Yoshida1992}.
 Here we focus on the latter approach and in particular we describe one quasi--maximum likelihood technique that reduces the MLE problem into an ordinary least--squares regression.
 
 As usual, we assume our sample path $\mathcal{X} = \{X_{0},\dots,X_{N}\}$ to be a solution of \eqref{eq:sde} under the stationarity restriction.
-Such sample path can be approximated \cite[\S~$8.4$]{Lord2014} by the following process 
+Such a sample path can be approximated \cite[\S~$8.4$]{Lord2014} by the following process 
 %
 \begin{equation}\label{eq:euler_maruyama}
         X_{n+1} = X_{n} -V'(X_{n};\theta)\Delta t + \sqrt{2D\Delta t}\,\zeta\,,\quad \zeta\sim\mathcal{N}(0,1)\,,
@@ -230,7 +230,7 @@ where $||\cdot||_2$ denotes the $L_2-$norm.
                 R = \exp(-\Delta V^*)\,.
         \end{equation*}
         \vspace{-10pt}
-        \caption{Computation the modified escape rate $R$ from timeseries.}
+        \caption{Computation of the modified escape rate $R$ from timeseries.}
         \label{alg:modified_ews}
 \end{algorithm}
 %
@@ -241,7 +241,7 @@ Notice that by fitting the minimal cubic model $V(x;\theta)$, $\theta = (\theta_
     \includegraphics[keepaspectratio, width=\textwidth]{./figures/lls_solutions.pdf}
     \caption{Distribution of the solutions $\theta^{*} = (\theta_{1}^{*},\,\theta_{2}^{*},\,\theta_{3}^{*})$ of the ordinary least--squares problem \eqref{eq:lls_solution} for an ensemble of $5{,}000$ sample paths of a saddle--node normal form $f(x;\mu) = -\mu - x^2$.
             The problem is solved for different configurations of the potential $V(x;\mu) = \mu x + \frac{x^3}{3}$; at $\mu = -0.9$ (panels (a1-a4)), $\mu=-0.6$ (b1-b4) and $\mu=-0.3$ (c1-c4).
-            The value of the polynomial coefficients of the true potential are reported in each of the panels (a1-a3), (b1-b3) and (c1-c3) (blue line).
+            The values of the polynomial coefficients of the true potential are reported in each of the panels (a1-a3), (b1-b3) and (c1-c3) (blue line).
             The ensemble mean values of the least--squares solutions $\hat{\theta}^{*} = (\hat{\theta}_{1}^{*},\,\hat{\theta}_{2}^{*},\,\hat{\theta}_{3}^{*})$ are used to plot an ensemble mean reconstruction (red curve in (a4-c4)) of the potential $\hat{V}^{*}(x) := V(x;\hat{\theta}^{*}) = \sum_{k=1}^{3}\hat{\theta}_{k}^{*}x^{k}$ and compared with the ground truth (black curve in (a4-c4)).}
     \label{fig:lls_solutions}
 \end{figure}
@@ -264,16 +264,16 @@ With the unique solution $\theta^*=(\theta^*_1, \theta^*_2, \theta^*_3)$ one can
 We report the main steps of this procedure in Algorithm~\ref{alg:modified_ews}.
 The solution of the normal equation \eqref{eq:lls_solution} is also asymptotically normal as shown in Figure~\ref{fig:lls_solutions}.
 
-Notice that, contrary to the MLE of the Ornstein--Uhlenbeck process described in \S~\ref{subsec:approximation_oup}, the numerical accuracy of \eqref{eq:lls_solution} improves as the saddle--node bifurcation is approached.
+Notice that, contrary to the MLE of the OUP described in \S~\ref{subsec:approximation_oup}, the numerical accuracy of \eqref{eq:lls_solution} improves as the saddle--node bifurcation is approached.
 This is shown in Figure~\ref{fig:lls_solutions} by a reduction in the standard deviation of the distribution (histograms) of the least--squares solutions $\theta^*$ as $\mu\to0$.
-We remark that this property is generic (i.e. it is observed for gradient systems other than the saddle--node normal form); we argue that is is a desirable consequence of CSD.
-As the bifurcation approaches, $J=Df(x_+)\to0$ as $\mu\to0$, meaning that the stable attractor weakens the pull towards the noisy perturbations; this results in the state of the system to explore larger portions of the basin of attraction of such $x_+$.
-As a consequence, the realizations $\mathcal{X} = \{X_0,\dots,X_N\}$ of the gradient system will capture the local shape of the confining potential in an increasingly better fashion as $\mu\to0$, which translates in more accurate solutions of the regression \eqref{eq:lls_solution}.
+We remark that this property is generic (i.e. it is observed for gradient systems other than the saddle--node normal form); we argue that it is a desirable consequence of CSD.
+As the bifurcation approaches, $J=Df(x_+)\to0$ as $\mu\to0$, meaning that the stable attractor weakens the pull towards the noisy perturbations; this results in the state of the system exploring larger portions of the basin of attraction of such $x_+$.
+As a consequence, the realizations $\mathcal{X} = \{X_0,\dots,X_N\}$ of the gradient system will capture the local shape of the confining potential in an increasingly better fashion as $\mu\to0$, which translates into more accurate solutions of the regression \eqref{eq:lls_solution}.
 
 \section{Performance analysis}\label{sec:analysis}
 The computational pipeline in Algorithm~\ref{alg:modified_ews} allows for the modified escape early--warning signal $R$ to be estimated from slowly varying timeseries following the local reconstruction of the confining potential.
-However, the statistical significance and uncertainties associated with such method can be heavily affected by the timescale separation $0<\varepsilon\ll1$, noise intensity $0<\sigma\ll\sqrt{\varepsilon}$, sampling frequency $\Delta T>0$ and sample lengths $N\gg0$.
-In the following section quantify such uncertanities in varying regimes of these parameters.
+However, the statistical significance and uncertainties associated with such method can be heavily affected by the timescale separation $0<\varepsilon\ll1$, noise intensity $0<\sigma\ll\sqrt{\varepsilon}$, sampling frequency $\Delta t>0$ and sample lengths $N\gg0$.
+In the following section we quantify such uncertainties in varying regimes of these parameters.
 Specifically, we perform statistical analysis of the relevant quantities involved in the estimation of the modified escape early--warning signal following Algorithm~\ref{alg:modified_ews}.
 As a representative example, we consider a one-dimensional, slow--fast system of the form
 %
@@ -291,29 +291,29 @@ One of the assumptions of the MLE of the modified escape early--warning signal i
 However, solutions $\mathcal{X} = \{X_0,\dots,X_N\}$ of slowly ramped systems, such as \eqref{eq:bistable_model}, only satisfy this condition in the singular limit $\varepsilon\to0$ and for long enough time horizons $N\to\infty$.
 For strictly positive rates $\varepsilon>0$ the deterministic drift $f$ is nonautonomous and thus the Fokker--Planck equation \eqref{eq:fpe} does not admit a Boltzmann-like stationary solution \eqref{eq:stationary_fpe}.
 Nonetheless, by considering slow-fast regimes for which $0<\varepsilon\ll1$, we can obtain a quasi-stationary sample $\overline{\mathcal{X}}=\{\overline{X}_1,\dots,\overline{X}_N\}$ by removing the underlying trend in the ramped sample path $\mathcal{X}$.
-The detrending of non-stationary timeseries (see step 1. in Algorithm~\ref{alg:modified_ews}) is a fundamental pre-processing stage in the derivation and analysis of early--warning signals as the quality of the extracted quasi-stationary residuals can affect the performace of the estimation.
+The detrending of non-stationary timeseries (see step 1. in Algorithm~\ref{alg:modified_ews}) is a fundamental pre-processing stage in the derivation and analysis of early--warning signals as the quality of the extracted quasi-stationary residuals can affect the performance of the estimation.
 %
 \begin{figure}[t]
     \centering 
     \includegraphics[keepaspectratio, width=\textwidth]{./figures/residuals_distribution.pdf}
     \caption{Comparison of different detrending techniques for a solution $\mathcal{X}$ of \eqref{eq:bistable_model} with $\mu_0=0$, $\varepsilon=5\cdot10^{-4}$ and $\sigma=0.1$; the simulation stops at time $T=4{,}000$ at which the bifurcation parameter attains the value $\mu(T)=0.2$.
             Panels (a1-a3): the estimated trends of the ramped timeseries (black curves) are computed using the sample mean (red curve), linear fit (green curve) and empirical mode decomposition (blue).
-          Panels (b1-b3): comparison between the stationary density of the Ornstein--Uhlenbeck process \eqref{eq:oup_distribution} approximating $\mathcal{X}$ (colored curves) and the empirical distribution of the residuals obtained by sample mean (red histogram), linear fit (green histogram) and empirical mode decomposition (blue histogram).}
+          Panels (b1-b3): comparison between the stationary density of the OUP \eqref{eq:oup_distribution} approximating $\mathcal{X}$ (colored curves) and the empirical distribution of the residuals obtained by sample mean (red histogram), linear fit (green histogram) and empirical mode decomposition (blue histogram).}
     \label{fig:residuals_distribution}
 \end{figure}
 
 One method to do that is the empirical mode decomposition \cite{Huang1998} which is a data--driven technique that extracts the underlying trend of a timeseries through a sifting procedure.
-Specifically, the empirical mode decomposition iteratively decomposes a timeseries in so-called intrinsic mode functions, each capturing the different scales of fluctuations in the timeseries.
+Specifically, the empirical mode decomposition iteratively decomposes a timeseries into so-called intrinsic mode functions, each capturing the different scales of fluctuations in the timeseries.
 The trend of a sample path $\mathcal{X}$ thus corresponds to the intrinsic mode function associated to the largest scale of fluctuation (see \cite{Huang1998} for details) and the residuals $\overline{\mathcal{X}}$ are obtained by removing the leading one from the sample path.
-A desirable property of this technique is that it does not require fine calibrations as the intrinsic mode functions are extractred through the envelopes of the timeseries.
+A desirable property of this technique is that it does not require fine calibrations as the intrinsic mode functions are extracted through the envelopes of the timeseries.
 This makes the application of the empirical mode decomposition particularly suitable in the computation of quasi-stationary residuals $\overline{\mathcal{X}}$ as it readily extends to univariate timeseries with nonlinear trends.
 Similar data-driven techniques, often used in applications, are centering (i.e. removal of the sample mean from the timeseries) and linear fit (i.e. removal of the slope from the timeseries).
 
 To verify the quality of the residuals obtained by these detrending methods we simulate an ensemble of $1{,}000$ sample paths of \eqref{eq:bistable_model} ramped between $\mu_0=0.0$ and $\mu(T)=0.2$, $T=4{,}000$ with $\varepsilon=5\cdot10^{-4}$.
-Concurrently, an Ornstein--Uhlenbeck process of the form \eqref{eq:oup} is constructed, approximating the slowly ramped sample paths around the drifting quasi--steady equilibrium $x_+(\mu)$ with linear coefficient $\omega=Df(x_+)$ and $\tilde{x} = x_+(\mu)$ being evaluated at the end of the ramp, i.e. $\mu(T)=0.2$.
+Concurrently, an OUP of the form \eqref{eq:oup} is constructed, approximating the slowly ramped sample paths around the drifting quasi--steady equilibrium $x_+(\mu)$ with linear coefficient $\omega=Df(x_+)$ and $\tilde{x} = x_+(\mu)$ being evaluated at the end of the ramp, i.e. $\mu(T)=0.2$.
 Figure~\ref{fig:residuals_distribution} shows a representative example of this experiment where a sample path of the simulated ensemble (black curves in panels (a1-a3)) is detrended by centering (red curve, panel (a1)), linear fit (green curve, panel (a2)) and empirical mode decomposition (blue curve, panel (a3)).
-The distribution of the quasi-stationary residuals (histograms in panels (b1-b3)) are then compared to the stationary distribution of the OUP (see Eq.~\eqref{eq:oup_distribution}).
-To quantify the deviation of the residuals from the stationary assumption we compute the relative error between the residuals' statistics $\overline{q}_k$ and the central moment $q_k$ of the Ornstein--Uhlenbeck process 
+The distributions of the quasi-stationary residuals (histograms in panels (b1-b3)) are then compared to the stationary distribution of the OUP (see Eq.~\eqref{eq:oup_distribution}).
+To quantify the deviation of the residuals from the stationary assumption we compute the relative error between the residuals' statistics $\overline{q}_k$ and the central moment $q_k$ of the OUP 
 %
 \begin{equation}\label{eq:relative_error}
         E_k\coloneqq \frac{|\overline{q}_k - q_k|}{|q_k|}\,,
@@ -324,7 +324,7 @@ The results of this experiment, compiled in Table~\ref{tab:relative_error}, show
 %
 \begin{table}[t]
     \centering
-    \caption{Relative errors statistics \eqref{eq:relative_error} of an ensemble of $1{,}000$ residuals obtained by different detrending techniques.}
+    \caption{Relative error statistics \eqref{eq:relative_error} of an ensemble of $1{,}000$ residuals obtained by different detrending techniques.}
     \label{tab:relative_error}
     \footnotesize
     \setlength{\tabcolsep}{3pt}
@@ -354,7 +354,7 @@ We thus investigate the sensitivity of our pipeline when the above constraints (
 Specifically, we test the accuracy of Algorithm~\ref{alg:modified_ews} in two different settings:
 %
 \begin{itemize}
-     \item by varying the timeseries length $N$ and sampling frequency $\Delta t$ in the singular limit $\varepsilon\to0$ and in a regime of small noise $\sigma\to0$ and;
+     \item by varying the timeseries length $N$ and sampling frequency $\Delta t$ in the singular limit $\varepsilon\to0$ and in a regime of small noise $\sigma\to0$; and
      \item by varying the parameter's rate of change $\varepsilon$ and noise level $\sigma$ with fixed timeseries length $N$ and sampling frequency $\Delta t$.
 \end{itemize}
 %
@@ -369,7 +369,7 @@ The results of this experiment are depicted in Figure~\ref{fig:statistical_perfo
     \caption{Sensitivity of Algorithm~\ref{alg:modified_ews} under different regimes.
             Each pixel in the heatmap corresponds to the ensemble mean relative error of $1{,}000$ sample paths of \eqref{eq:bistable_model}.
             Panels (a1-a3): in the stationary case ($\varepsilon=0$) and with fixed small noise ($\sigma=0.05$) longer timeseries, sampled at larger frequencies, yield a more accurate estimation of the modified escape early--warning signal.
-            Panels (b1-b3): in the slow-fast regime, for fixed timeseries length $N=10{,}000$ and sampling frequency $\Delta t = 0.1$, the accuracy of the estimated modified escape early--warning signal depends, non-trivially, from the level of additive noise in the system with smaller noise seemingly yielding less accurate estimations.
+            Panels (b1-b3): in the slow-fast regime, for fixed timeseries length $N=10{,}000$ and sampling frequency $\Delta t = 0.1$, the accuracy of the estimated modified escape early--warning signal depends, non-trivially, on the level of additive noise in the system with smaller noise seemingly yielding less accurate estimations.
             The red curve represents the $\sigma=\sqrt{\varepsilon}$ threshold.}
     \label{fig:statistical_performance}
 \end{figure}
@@ -381,16 +381,16 @@ In the slow-fast regime (panels (b1-b3)) we keep the timeseries length $N=10^4$ 
 For each $\varepsilon$ we keep $\mu(T)$ fixed and adjust $\mu_0$ so that each sample path contains exactly $N=10^4$ realizations.
 In particular we prescribe $\mu(T)\in\{1.1,1.2,1.3\}$ in panels (b1), (b2) and (b3) respectively; these parameter values are then used to compute the ground truth of the modified escape early--warning signal using $\eqref{eq:escape_ews}$.
 Intuitively, we observe that faster rates $\varepsilon\to10^{-3}$ yield overall less accurate estimations due to the residuals deviating further from the stationary assumption (as discussed in the previous section).
-On the other hand, the estimations become less accurate for smaller noise levels $\sigma\to10^{-3}$; while Kramer's law holds in regimes of small noise, the least--squares estimation of the confining potential requires larger excursions around the stable equilibrium to better infer the local shape of the basin of attraction.
-In particular, we notice that the non-trivial decay of the relative error shows a complex relationship modelling the interplay of $\varepsilon$ and $\sigma$ in different regimes, meaning that slower and less noisy timeseries do not necessarly yield better estimates.
+On the other hand, the estimations become less accurate for smaller noise levels $\sigma\to10^{-3}$; while Kramers' law holds in regimes of small noise, the least--squares estimation of the confining potential requires larger excursions around the stable equilibrium to better infer the local shape of the basin of attraction.
+In particular, we notice that the non-trivial decay of the relative error shows a complex relationship modelling the interplay of $\varepsilon$ and $\sigma$ in different regimes, meaning that slower and less noisy timeseries do not necessarily yield better estimates.
 This emphasizes the fact that the MLE of the modified escape early--warning signal is sensitive to perturbations in forced systems and it shows that the threshold $\sigma=\sqrt{\varepsilon}$ (red curves in panels (b1-b3)) separating regimes of slow passage through the bifurcation from those of noise--induced escapes, provides an actionable guideline for applications.
 
 \subsection{Statistical significance}\label{subsec:significance}
 \begin{figure}[!t]
     \centering 
     \includegraphics[keepaspectratio, width=\textwidth]{./figures/statistical_significance.pdf}
-    \caption{Time-varying estimations of the modified escape early--warning signal for an enseble of $1{,}000$ slowly ramped (panels (a1)-(b1)) and stationary (panels (a2-a3)-(b2-b3)) solutions of \eqref{eq:bistable_model}.
-            In the ramped case the parameter varies between $\mu_0=-1.6$ to $\mu(T)=1.6$ with rate $\varepsilon=1\cdot10^{-5}$.
+    \caption{Time-varying estimations of the modified escape early--warning signal for an ensemble of $1{,}000$ slowly ramped (panels (a1)-(b1)) and stationary (panels (a2-a3)-(b2-b3)) solutions of \eqref{eq:bistable_model}.
+            In the ramped case the parameter varies from $\mu_0=-1.6$ to $\mu(T)=1.6$ with rate $\varepsilon=1\cdot10^{-5}$.
             The sample paths, shown by the black curves in panel (a1), follow the stable slow manifold (blue curve) before tipping across the unstable branch (red curve).
             The earliest tipping in the ensemble is indicated by the vertical dashed line.
             In the stationary cases, simulated at parameter values $\mu=0$ (panel (a2)) and $\mu=1$ (panel (a3)), the system is in the singular limit $\varepsilon\to0$ and thus the solutions, shown by the black curves in panels (a2-a3), are confined around the stable equilibrium (blue line) and do not tip within the simulated time horizon.
@@ -402,7 +402,7 @@ This emphasizes the fact that the MLE of the modified escape early--warning sign
 The convergence in mean of the estimated modified escape early--warning signal guarantees accurate warnings when an ensemble of sample paths is available.
 In real-world applications however, this is rarely the case as access to i.i.d. samples of a given system is limited by physical and technical constraints.
 We therefore investigate how significant the upward trend for the estimated modified escape early--warning signal is for individual realizations of \eqref{eq:bistable_model}.
-In particular, we are interested in establishing whether the estimations from single sample paths can lead to missed allarms (i.e. false negatives) and/or spurious warnings (i.e. false positives).
+In particular, we are interested in establishing whether the estimations from single sample paths can lead to missed alarms (i.e. false negatives) and/or spurious warnings (i.e. false positives).
 
 To do so we perform an ensemble simulation of $1{,}000$ sample paths ramped from $\mu_0=-1.6$ to $\mu(T)=\mu_c$ with $\varepsilon=1\cdot10^{-5}$.
 We then use Algorithm~\ref{alg:modified_ews} to estimate the modified escape early--warning signal across a sliding window containing $N=10^4$ realizations of each sample path.
@@ -411,9 +411,9 @@ We report the results of this analysis in Figure~\ref{fig:statistical_significan
 The sample paths (black curves in panels (a1-a3)) are computed across a time horizon $T=3.2\cdot10^5$. 
 For the slowly ramped case (panel (a1)), the timeseries will all tip, from the drifting stable equilibrium $x_+$ (blue curves), across the unstable threshold $x_-$ (red curve), within the prescribed time horizon $T$; this provides a sample of positive tipping events.
 For the stationary cases (panels (a2-a3)) the solutions will stay bounded around a small region of the stable equilibrium (blue line) and they will not tip across the unstable threshold (red line) within the time horizon; this provides a sample of negative tipping events.
-In the ramped case, the estimated ensemble mean of the modified escape early--warning signal (red curve in panel (b1)) overestimates the proximity to tipping given by the ground truth (black curve) partly due to less amount of data available; notice that the familiar convergence in mean, as $\mu\to\mu_c$, implies that the overestimation bias vanishes close to tipping.
+In the ramped case, the estimated ensemble mean of the modified escape early--warning signal (red curve in panel (b1)) overestimates the proximity to tipping given by the ground truth (black curve) partly due to a smaller amount of data available; notice that the familiar convergence in mean, as $\mu\to\mu_c$, implies that the overestimation bias vanishes close to tipping.
 Furthermore, while the interquartile range (green shaded region) shows a reasonable bounded region for the estimated signal, the outliers in the ensemble (blue shaded region) deviate significantly from the mean.
 This feature of the MLE of the modified escape early--warning signal is also observed in the stationary cases with the deviations reducing as the system is driven closer to tipping.
 
-We conclude that, the overestimation bias in the ensemble mean, and the large deviations of the outliers from such mean can lead to spurious warnings when a single trajectory is considered.
-However, considering that the interquartile range provides a considerably smaller region around the mean, and that such deviations vanish as $\mu\to\mu_c$, we can also conclude that the overall trends of the estimations become more significant as the system approaches the saddle--node bifurcation, which minimizes the occurence of missed alarms from single trajectories.
+We conclude that the overestimation bias in the ensemble mean, and the large deviations of the outliers from such mean can lead to spurious warnings when a single trajectory is considered.
+However, considering that the interquartile range provides a considerably smaller region around the mean, and that such deviations vanish as $\mu\to\mu_c$, we can also conclude that the overall trends of the estimations become more significant as the system approaches the saddle--node bifurcation, which minimizes the occurrence of missed alarms from single trajectories.
