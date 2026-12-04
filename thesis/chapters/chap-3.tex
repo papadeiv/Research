@@ -139,8 +139,8 @@ While different choices are available, a cubic polynomial is minimal in the sens
 In other words, we fit a cubic polynomial to a timeseries because that is the model of a saddle--node normal form, which is ultimately the modelling goal for replicating (and forecasting) critical transitions via CSD.
 
 A number of computational methods to approximate the stationary density $p(x)$ are available \cite{Pedersen1995, Jensen2002, Sahalia2002}.
-Conversely, other techniques have been devised that do not rely on the numerical approximation of the transition density such as the generalized method of moments \cite{Hansen1982}, Markov chain Monte-Carlo algorithms \cite{Roberts2001,Alexander2005} and quasi--maximum likelihood regressions \cite{Castelle1986, Yoshida1992}.
-Here we focus on the latter approach and in particular we describe one quasi--maximum likelihood technique that reduces the MLE problem into an ordinary least--squares regression.
+Conversely, other techniques have been devised that do not rely on the numerical approximation of the transition density such as the \emph{generalized method of moments} \cite{Hansen1982}, \emph{Markov chain Monte-Carlo} algorithms \cite{Roberts2001,Alexander2005} and \emph{quasi--maximum likelihood regressions} \cite{Castelle1986, Yoshida1992}.
+Here we focus on the latter approach and in particular we describe one quasi--maximum likelihood technique that reduces the MLE problem into an ordinary least--squares regression \cite{Jimenez2020}.
 
 As usual, we assume our sample path $\mathcal{X} = \{X_{0},\dots,X_{N}\}$ to be a solution of \eqref{eq:sde} under the stationarity restriction.
 Such a sample path can be approximated \cite[\S~$8.4$]{Lord2014} by the following process 

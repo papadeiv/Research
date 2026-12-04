@@ -1,2 +1,553 @@
-\emph{The content presented in this chapter is adapted from the a manuscript submitted to Proceedings of the Royal Society A and is currently under peer--review; a preprint version of the paper is available at \cite{Papapicco2027b}.}
+\emph{The content presented in this chapter is adapted from a manuscript submitted to Proceedings of the Royal Society A and is currently under peer--review; a preprint version of the paper is available at \cite{Papapicco2027b}.}
 \vspace{1cm}
+
+In this chapter we address the second research theme of the thesis: the lack of accurate algorithms and optimal conditions for the forecasting of tipping times via extrapolation.
+We first setup the mathematical formalism of the tipping times in slow--fast saddle--node normal forms perturbed by additive noise: this treatment relies on previous results from large deviation and geometric singular perturbation theory discussed throughout Chapter~\ref{chap:background}.
+We then formulate the forecasting problem by means of extrapolation of the return rate; in doing so we compare three different computational techniques for the inference of the return rate from timeseries sample and show that the linear regression on the time increments induced by the Euler--Maruyama approximation, introduced in \S~\ref{subsec:approximation_em}, minimizes both the statistical bias and uncertainty.
+Finally, we provide optimal conditions for the inference and extrapolation problems in terms of sample size, noise level and rate of change of the bifurcation parameter.
+
+\section{Tipping times of slowly ramped systems}\label{sec:tipping}
+As discussed in \S~\ref{sec:dynamical_systems}, the dynamic saddle--node normal form is the prototypical case of bifurcation--induced critical transitions.
+In the slow--fast regime prescribed by geometric singular perturbation theory, the bifurcation parameter $\mu$ is slowly ramped over time with speed $0<\varepsilon\ll1$, which drives the stable equilibrium of the system through the saddle--node of the layer problem at $\mu_c=0$. 
+Considering additive noisy fluctuations, the resulting slow--fast SDE reads
+%
+\begin{equation}\label{eq:model}
+  \begin{aligned}
+    d X_t &= f\bigl(X_t,\mu(t)\bigr)\,dt + \sqrt{2D}\,dW_t, \\
+    \mu(t) &=\mu_0+\varepsilon t,
+  \end{aligned}
+\end{equation}
+%
+where $f(x,\mu):=-\mu-x^2$ and the initial value of the parameter $\mu_0\ll0$ allows for the existence of the two equilibria $x_{\pm}(\mu_0)=\pm\sqrt{-\mu_0}$.
+Any critical transition caused by a saddle--node bifurcation can be recast into the normal form \eqref{eq:model} by a smooth change of coordinates as described in \S~\ref{subsec:saddle_node_normal_form}; for higher--dimensional systems, the underlying hypothesis is that we are able to extract an univariate observable of the state variables which itself undergoes a saddle--node bifurcation.
+
+Small perturbations around the stable equilibrium $x_+(\mu)$ decay exponentially fast at a rate dictated by the leading eigenvalue of the linearized vector field
+%
+\begin{equation}\label{eq:eigenvalue}
+        \lambda(\mu)\coloneqq Df(x_+(\mu),\mu)=-2\sqrt{-\mu}<0 , \quad \mu<0 .
+\end{equation}
+%
+Specifically, the quantity $1/|\lambda|$ identifies the \emph{correlation} or \emph{relaxation time} of noisy fluctuations towards $x_+(\mu)$.
+Evidently, $|\lambda|\to0$ as $\mu\to0$, which in turn gives asymptotically longer relaxation time and eventually the blow-up $1/|\lambda|\to\infty$. 
+This feature, similarly to the finite time blow--up of the OUP variance discussed in \S~\ref{subsec:oup}, is another fingerprint of CSD.
+
+For a given speed $0<\varepsilon\ll1$, the time at which the leading eigenvalue \eqref{eq:eigenvalue} vanishes corresponds to the time at which the time--changing bifurcation parameter $\mu(t)$ reaches the critical value $\mu(t)=\mu_c0$ of the layer problem, which we denote as $\tau\coloneqq-\mu_0/\varepsilon>0$.
+One can thus rewrite the linear ramp of the bifurcation parameter to be independent of the initial condition $\mu_0<0$ and parametrized by the time horizon $\tau$
+%
+\begin{equation}\label{eq:breaking_time}
+        \mu(t) = \mu_0 + \varepsilon t = \varepsilon(t-\tau)<0\quad\forall t<\tau .
+\end{equation}
+%
+Substituting \eqref{eq:breaking_time} in \eqref{eq:eigenvalue} gives an explicit time dependence of the approach to the bifurcation
+%
+\begin{equation}\label{eq:eigenvalue_time}
+        \lambda(t) = -2\sqrt{\varepsilon(\tau-t)}\to0,\quad t\to\tau .
+\end{equation}
+
+\subsection{Deterministic tipping time}\label{subsec:delay}
+Let us first consider the deterministic limit $D\to0$ of \eqref{eq:model}, which coincides with \eqref{eq:slow_fast_deterministic}.
+The time horizon $\tau$ (henceforth \emph{breaking time}) identifies the loss of hyperbolicity of the stable equilibrium branch $x_+(t)\coloneqq x_+(\mu(t))$ as per \eqref{eq:eigenvalue_time}.
+In the nonautonomous regime however, the classic notion of $x_+(t)$ is replaced by the pullback attractor $x_{\mathrm{pb}}(t)$ which is the unique solution of \eqref{eq:model} (in the absence of noise $\sigma=0$) satisfying 
+%
+\begin{equation}\label{eq:pb_attractor}
+  \lim_{t\to-\infty}|x_{\mathrm{pb}}(t)-x_+(t)|=0 .
+\end{equation}
+%
+For a slow passage through the saddle-node bifurcation, i.e. $0<\varepsilon\ll1$, provided that $\mu_0=\lim_{t\to-\infty}\mu(t)\ll0$, the pullback attractor converges to the slow manifold $M_{\varepsilon}$ tracking the stable equilibrium branch $x_+(t)$ and persists past the breaking time $\tau$ for some time before diverging to $-\infty$.
+The trajectory of a slow passage through a saddle-node bifurcation will thus undergo bifurcation--tipping at a delayed time $\tau_\mathrm{pb}>\tau$ (henceforth \emph{tipping time}), creating a window of opportunity $\Delta\tau\coloneqq\tau_{\mathrm{pb}}-\tau>0$ to reverse the forcing $\varepsilon$ and avoid the critical transition.
+
+To quantify the tipping time, and thus identify the window of opportunity, we follow the procedure outlined in \cite{Li2019}.
+We start by writing the dynamic saddle-node normal form as a Riccati equation
+%
+\begin{equation}\label{eq:riccati}
+        \frac{dx}{dt} = f(x,\mu(t)) = \sum_{k=0}^{2}c_k(t)x^k,
+\end{equation}
+%
+with $c_0(t)=\varepsilon(\tau - t)$, $c_1(t)=0$ and $c_2(t)=-1$, and convert it into a second-order, linear system via change of variables $x\mapsto -(c_2(t)y)^{-1}(\dd y/\dd t)$
+%
+\begin{equation}\label{eq:converted}
+        \frac{d^2y}{dt^2} = c_0(t)y.
+\end{equation}
+%
+Then we can rewrite \eqref{eq:converted} in the rescaled time $s\coloneqq \varepsilon^{1/3}(\tau -t)$ so that it reads as a Airy equation of the form
+%
+\begin{equation}\label{eq:airy}
+        \frac{d^2y}{ds^2} = sy,
+\end{equation}
+%
+whose general solution is a linear combination of Airy functions of the first $\Ai(s)$ and second kind $\Bi(s)$ \cite[\S~$10.4$]{Abramowitz1965}.
+By backward substitution, and in the past limit $t\to-\infty$, the pullback attractor solving \eqref{eq:riccati} is given by
+%
+\begin{equation}\label{eq:pullback_attractor}
+        x_{\mathrm{pb}}(s) = -\varepsilon^{1/3}\frac{1}{\Ai(s)}\frac{d\Ai}{d s} .
+\end{equation}
+%
+From \eqref{eq:pullback_attractor}, $x_{\mathrm{pb}}\to-\infty$ as $\Ai\to0$, which occurs at $s = s_0\approx 2.338$.
+It thus follows that the tipping time of the pullback attractor is given by $\tau_{\mathrm{pb }} = \tau + s_0\,\varepsilon^{-1/3}$ and the opportunity window scales with the reciprocal of the cubic root of the parameter speed, i.e. $\Delta\tau\propto\varepsilon^{-1/3}$.
+
+\subsection{Tipping time distribution}\label{subsec:exit}
+We now consider the more general case of the slow--fast saddle--node normal form \eqref{eq:model}.
+The tipping time is now treated as a random variable $\tau_{\mathrm{tip}}$ with an associated probability distribution. 
+To characterize $\tau_{\mathrm{tip}}$ for \eqref{eq:model}, we follow the procedures outlined in \cite{Miller2012,Herbert2017}.
+To start, let us consider again the singular limit $\varepsilon\to0$ of \eqref{eq:model}, written as a gradient system for the layer problem 
+%
+\begin{equation}\label{eq:gradient}
+        dX_t=-V'\bigl(X_t,\mu\bigr)\,dt+\sqrt{2D}\,dW_t,
+        \qquad
+        V(x,\mu):=\mu x + \frac{x^3}{3},    
+\end{equation}
+%
+where $V(x,\mu)$ is the confining potential.
+At any $\mu<0$, the potential barrier, separating the local minimum $x_+(\mu)$ from the local maximum $x_-(\mu)$ is
+%
+\begin{equation}\label{eq:barrier}
+        \Delta V\coloneqq V\bigl(x_-(\mu)\bigr)-V\bigl(x_+(\mu)\bigr) = \frac43(-\mu)^{3/2} > 0.
+\end{equation}
+%
+As discussed in the previous chapter, the critical transition of a solution of \eqref{eq:model}, starting in a neighbourhood of $x_+(\mu)$, is associated to the escape of an overdamped particle across the potential barrier $\Delta V$ driven by noisy fluctuations of intensity $D$.
+For fixed values of $\mu<0$ such that $\Delta V\gg D$, these escapes are rare events satisfying a large deviation principle \eqref{eq:ldp}.
+The \emph{first exit time} of such an event
+%
+\begin{equation}\label{eq:first_exit}
+        \tau_{\mathrm{exit}} \coloneqq \inf\{t\ge0\;:\;X_t\le x_-(\mu)\}, 
+\end{equation}
+%
+is thus asymptotically exponentially distributed
+%
+\begin{equation}\label{eq:large_deviation_principle}
+        \tau_{\mathrm{exit}}\overset{d}{\to}\exp\bigl(k(\mu)\bigr) , \quad D\downarrow0,
+\end{equation}
+%
+where $\overset{d}{\to}$ denotes convergence in distribution of a random variable and the rate parameter $k(\mu)$ is given by Kramers formula \eqref{eq:kramer_escape_formula} which, adapted to our case \eqref{eq:barrier}, yields 
+%
+\begin{equation}\label{eq:rate}
+        k(\mu)=\frac{\sqrt{V''\bigl(x_+(\mu)\bigr)\,|V''\bigl(x_-(\mu)\bigr)|}}{2\pi}\,\exp\biggl(-\frac{\Delta V}{D}\biggr)
+        =\frac{\sqrt{-\mu}}{\pi}\exp\biggl(-\frac{4(-\mu)^{3/2}}{3D}\biggr).
+\end{equation}
+%
+\begin{figure}[!t]
+    \centering 
+    \includegraphics[keepaspectratio, width=\textwidth]{./figures/tipping_times_distribution.pdf}
+    \caption{
+      Comparison of the distributions of tipping times of the dynamic saddle--node normal form across different regimes: (a1)--(b1) noise-induced escapes at stationary parameter value $\mu=-1$ and noise level $D=0.25$; (a2)--(b2) slow--passage escapes at initial parameter value $\mu_0=-1$, speed $\varepsilon=10^{-2}$ and noise $D=10^{-3}$; (a3)--(b3) early escapes at initial parameter value $\mu_0=-1$, speed $\varepsilon=10^{-3}$ and noise $D=0.06$.
+      In panels (a1)--(a3) we show Monte Carlo simulations of an ensemble of $10{,}000$ solutions of \eqref{eq:model} in each regime, reppresented by the black curves. 
+      The blue and red curves reppresent the stable and unstable branches of equilibria $x_{\pm}(\mu(t))$ of $f$ respectively, while the yellow curve depicts the pullback attractor $x_{\mathrm{pb}}(t)$. 
+      The vertical dahsed and solid black lines in (a2)--(a3) denote the breaking time $\tau$ and tipping time of the pullback attractor $\tau_{\mathrm{pb}}$ respectively. 
+      In panels (b1)--(b3) the empirical distributions of the tipping time $\tau_{\mathrm{tip}}$ of the Monte Carlo simulations, depicted by the pink histograms, are compared with the analytical approximations \eqref{eq:large_deviation_principle}, \eqref{eq:small_noise} and \eqref{eq:large_noise} respectively, which are depicted by the teal curves.}
+    \label{fig:tipping_times_distribution}
+\end{figure}
+%
+Notice that the reciprocal of the escape rate in \eqref{eq:rate} gives the \emph{mean first exit time} of \eqref{eq:first_exit}, i.e. $\E[\tau_{\mathrm{exit}}] = 1/k(\mu)$; a comparison between the analytical distribution \eqref{eq:large_deviation_principle} and a finite sample Monte Carlo simulation is provided in Figure~\ref{fig:tipping_times_distribution}(b1).
+
+This result, originally formulated for stationary diffusion \cite{Day1983} and jump processes \cite{Imkeller2006}, was then extended to the dynamic saddle-node normal form \cite{Miller2012}.
+Specifically, in the limiting regime of low noise intensity $D\ll\varepsilon/2$, the approximate distribution of the tipping time $\tau_{\mathrm{tip}}$ has been shown to be \cite[Eq.~$(19)$]{Miller2012}
+%
+\begin{equation}\label{eq:small_noise}
+        p_1(t)\coloneqq\frac{\varepsilon^{2/3}}{\sqrt{4\pi^{5}D}\,\Bi^{2}\bigl(-\mu(t)\varepsilon^{-2/3}\bigr)\,\mathcal J(t)^{1/2}}
+        \exp\Biggl[-\frac{\varepsilon^{2/3}\,\Ai^{2}\bigl(-\mu(t)\varepsilon^{-2/3}\bigr)}
+        {4\pi^{2}D\,\Bi^{2}\bigl(-\mu(t)\varepsilon^{-2/3}\bigr)\,\mathcal J(t)}\Biggr] ,
+\end{equation}
+%
+with $\mathcal J(t)\coloneqq\int_{-\infty}^{t}\Ai^{4}\bigl(-\mu(s)\varepsilon^{-2/3}\bigr)\,\dd s$. 
+We remark that $p_1(t)$ has support in the interval $\tau+ s_{\mathrm{inf}}\varepsilon^{-1/3} < t < \tau +  s_{\mathrm{sup}}\varepsilon^{-1/3}$, with $s_{\mathrm{inf}}\approx1.17$ and $s_{\mathrm{sup}}\approx3.27$, and that it contains the tipping time of the pullback attractor $\tau_{\mathrm{pb}} = \tau+s_0\,\varepsilon^{-1/3}$ since $s_{\mathrm{inf}} < s_0 < s_{\mathrm{sup}}$.
+Furthermore \eqref{eq:small_noise} is approximately Gaussian locally to its maximum
+%
+\begin{equation}\label{eq:small_noise_approximation}
+        \tau_{\mathrm{tip}}\overset{d}{\to}\mathcal{N}\biggl(\tau_{\mathrm{pb}}\bigl[1+O(D/\varepsilon)\bigr],O\bigl(D\varepsilon^{-5/3}\bigr)\biggr),
+\end{equation}
+%
+with mean close to the tipping time of the deterministic solution, i.e. $\E[\tau_{\mathrm{tip}}]\approx\tau_{\mathrm{pb}}$ (see Figure~\ref{fig:tipping_times_distribution}(b2) for reference).
+
+In the opposite regime of large noise intensity $\varepsilon/2\ll D$, and up to $-\mu(t)\gg D^{2/3}$, it was later shown that the approximate tipping time distribution has a maximum before the breaking time $\tau$ and it has the form \cite[Eq.~$(4)$]{Herbert2017}
+%
+\begin{equation}\label{eq:large_noise}
+        p_2(t)\coloneqq k\bigl(\mu(t)\bigr)\,
+        \exp\biggl[-\frac{D}{2\pi\varepsilon}\,
+        \exp\biggl(-\frac{\Delta V\bigl(\mu(t)\bigr)}{D}\biggr)\biggr] ,
+\end{equation}
+%
+where $k(\mu(t))$ is the Kramers escape rate given in \eqref{eq:rate} and $\Delta V(\mu(t))$ is the potential barrier given in \eqref{eq:barrier} (see Figure~\ref{fig:tipping_times_distribution}(b3) for reference).
+
+The analytical approximations of the three different regimes prescribed in \cite{Berglund2013, Miller2012, Herbert2017} match the empirical observations obtained via Monte Carlo simulations as reported in Figure~\ref{fig:tipping_times_distribution}.
+Notice how, in the small noise regime $D\ll \varepsilon/2$ (panel (b2)), almost all the mass of the tipping time distribution \eqref{eq:small_noise} is located after the breaking time $\tau$ and its mean approximates the tipping time of the pullback attractor $\tau_{\mathrm{pb}}$.
+This setting thus prescribes the optimal scenario for which the (accurate) forecast of the breaking time $\tau$ provides valuable predictions for the estimation of the tipping time since it provides policymakers a window of opportunity $\Delta\tau$ to reverse the ramp of the parameter towards the saddle--node bifurcation.
+
+\section{Forecasting problem}\label{sec:formulation}
+From \S~\ref{sec:tipping}, we summarize three important results that motivate the forecasting of tipping times:
+%
+\begin{enumerate}
+        \item for a slow passage through a saddle-node bifurcation the leading eigenvalue $\lambda(t)$ explicitly depends on the breaking time $\tau$ via Eq.~\eqref{eq:eigenvalue_time};
+        \item the time at which a slowly ramped solution, in the noiseless limit $D\to0$, tips $\tau_{\mathrm{pb}}$ is delayed with respect to the breaking time $\tau$ by a factor of $\varepsilon^{-1/3}$ that depends on the speed of the forcing, thereby creating an opportunity window $\Delta\tau$;
+        \item in the small noise regime $\sqrt{2D}\ll\sqrt{\varepsilon}$, the delayed tipping time of a noisy solution $\tau_{\mathrm{tip}}$ occurs almost always after the breaking time $\tau$, as per the support of the density $p_1(t)$ in Eq.~\eqref{eq:small_noise}, and on average close to the deterministic tipping time, as per Eq.~\eqref{eq:small_noise_approximation}.
+\end{enumerate}
+%
+Suppose thus we are provided with a timeseries that is slowly ramped towards a saddle-node bifurcation, with noise intensity $D$ and speed $\varepsilon$ satisftying $0<2D\ll\varepsilon\ll1$. 
+If we can accurately forecast the breaking time $\tau$ (i), we can then identify a window of opportunity (ii) and avoid the bifurcation-induced catastrophe with high probability (iii) by stopping or reversing the forcing of the parameter.
+To formulate the forecasting problem of the breaking time $\tau$ we introduce the \emph{(squared) return rate} $\alpha(t)\coloneqq\lambda^2(t)$ which, from \eqref{eq:eigenvalue_time}, reads
+%
+\begin{equation}\label{eq:return_rate}
+        \alpha(t) = 4\varepsilon(\tau-t)>0\quad\forall t<\tau . 
+\end{equation}
+%
+Notice that, while $\alpha(t)\to0$ as $t\to\tau$, in the same fashion of $\lambda(t)\to0$ as $t\to\tau$, the return rate in \eqref{eq:return_rate} establishes an affine dependence of the return rate on time $t$ which benefits the forecasting of $\tau$ using timeseries data.
+
+To understand this suppose that $\mathcal{X}_1\coloneqq\{X^{(1)}_j\coloneqq X_{t^{(1)}_j}\}_{j=1,\dots,n}$, $t^{(1)}_j<t^{(1)}_{j+1}$, is a solution of \eqref{eq:model} that is at safe distance from the bifurcation, i.e. $t^{(1)}_n\ll\tau$.
+Assume also that we can estimate the true return rate \eqref{eq:return_rate} from the sample $\mathcal{X}$, which we denote with $\hat\alpha_1\coloneqq\hat\alpha(t^{(1)}_n)$.
+We are then presented with another sample $\mathcal{X}_2$, which is also at safe distance from the bifurcation but closer to it than the previous sample $\mathcal{X}_1$, i.e. $t^{(1)}_n<t^{(2)}_n$; once again, assuming we can do so, we estimate the return rate $\hat\alpha_2$.
+Suppose we repeat this procedure for $N$ different samples $\mathcal{X}_1,\dots,\mathcal{X}_N$, yielding a sequence $\hat{\alpha}\coloneqq\{\hat\alpha_j\}_{j=1,\dots,N}$.
+Given this sequence $\hat\alpha$ we can then fit a linear model of the form $\hat\alpha(t) = \hat m t + \hat q$, with slope $\hat m$ and intercept $\hat q$. 
+The forecasted breaking time $\hat\tau$ thus corresponds to the zero-crossing of the linear fit, which by extrapolation reads $\hat\tau = -\hat q/\hat m$.
+
+Consequentially, we translate the problem of forecasting the breaking time $\tau$ from timeseries data $\mathcal{X}_1,\dots,\mathcal{X}_N$ into a simple, linear extrapolation $\hat\tau$ from estimated return rates $\hat\alpha$.
+This procedure, however, features two bottlenecks: first, we need $\hat\alpha$ to be a sequence of precise and accurate estimators of the ground truth $\alpha$ and; second, given those estimates $\hat\alpha$, we need the linear extrapolation $\hat\tau=-\hat q/\hat m$ to be as close as possible to the ground truth $\tau$ to not shrink the window of opportunity.
+In particular, depending on applications, we would prefer to slightly underestimate the breaking time $\hat\tau\lesssim\tau$, rather than slightly overestimating it $\hat\tau\gtrsim\tau$, thereby biasing our forecast to minimize missed alarms (i.e. false negatives) in favour of spurious warnings (i.e. false positives).
+In the remainder of this section we present three data-driven techniques to accurately extract the estimates $\hat\alpha$ from a sample $\mathcal{X}$ while we address the extrapolation problem in \S~\ref{sec:observation}.
+
+\subsection{Ornstein-Uhlenbeck approximation}\label{subsec:OUP}
+Let us start by characterizing the statistical properties of the noisy fluctuations of a solution $\mathcal{X}$ of \eqref{eq:model} around the pullback attractor $x_{\mathrm{pb}}(t)$ given in Eq.~\eqref{eq:pullback_attractor}.
+Specifically, we write the solution variable as a superposition $X_t\coloneqq x_{\mathrm{pb}}(t)+Z_t$ of a deterministic $x_{\mathrm{pb}}(t)$ and a stochastic component $Z_t$.
+Because the pullback attractor converges in finite time to the slow manifold $M_{\varepsilon}$, which is itself $O(\varepsilon)$ distant from the stable equilibrium branch $x_{+}(\mu)$, we can follow the same argument discussed in \S~\ref{subsec:oup} and approximate these fluctuations $Z_t$ with an OUP of the form \eqref{eq:oup_sn}, i.e.
+%
+\begin{equation}\label{eq:oup_eigenvalue}
+        dZ_t\approx\lambda(t)\,Z_t dt+\sigma\,dW_t .
+\end{equation}
+%
+Now suppose the sample $\mathcal{X}$ is recorded across a time window $T_w>0$ in which $\lambda(t)\approx\lambda$ is approximately constant. 
+Then such sample can be considered as an approximate solution of the stationary process \eqref{eq:oup_eigenvalue} which admits a stationary Gaussian distribution with zero mean $\E[Z_t]\eqqcolon\bar{Z}=0$ and variance given by \eqref{eq:sn_variance}, which, rewritten in terms of the return rate $\alpha=\lambda^2$, it reads
+%
+\begin{equation}\label{eq:sn_variance_return_rate}
+        \gamma = \frac{D}{\sqrt{\alpha}} .
+\end{equation}
+%
+Letting $\hat\gamma$ be the sample variance of $\mathcal{X}$, then \eqref{eq:sn_variance_return_rate} gives a sample estimate of the return rate
+%
+\begin{equation}\label{eq:OUP}
+        \hat\alpha = \frac{D^2}{\hat\gamma^2} .
+\end{equation}
+
+\subsection{Autoregressive approximation}\label{subsec:AC1}
+In the same time window $T_w>0$ above, the OUP has correlation function $\Corr(Y_t,Y_{t+Tw})=\gamma\exp\bigl(-\sqrt{\alpha}T_w\bigr)$ \cite[\S~$3.8$]{Gardiner2009}, with $\gamma$ given in \eqref{eq:sn_variance_return_rate}.
+As a result, the discrete observations in the sample $\mathcal{X}$ can be approximated by fitting a continuous-time autoregressive model of order one
+%
+\begin{equation}\label{eq:autoregressive}
+        X_{j+1}\approx\rho X_{j} + \sqrt{\gamma(1-\rho^2)}\,\eta_t , \quad \eta_t\sim\mathcal{N}(0,1),
+\end{equation}
+%
+where 
+%
+\begin{equation}\label{eq:ac1}
+        \rho\coloneqq\gamma^{-1}\Corr(X_t,X_{t+\Delta}), \quad \Delta=t_{j+1}-t_j, 
+\end{equation}
+%
+is the autocorrelation coefficient at lag$-1$.
+Given the sample mean $\hat X$ the sample autocorrelation coefficient can be obtained by maximum likelihood estimation \cite{Sahalia2002} and it reads
+%
+\begin{equation}\label{eq:ac1_sample}
+        \hat\rho = \frac{\sum_{j=1}^{n-1}(X_j - \hat X)(X_{j+1} - \hat X)}{\sum_{j=1}^{n}(X_j - \hat X)^2}.
+\end{equation}
+%
+Using \eqref{eq:ac1_sample} one can estimate the return rate of the sample $\mathcal{X}$ using the autoregressive approximation 
+%
+\begin{equation}\label{eq:AC1}
+        \hat\alpha = \biggl(\frac{\log\hat\rho}{\Delta}\biggr)^2.
+\end{equation}
+
+\subsection{Euler-Maruyama approximation}\label{subsec:LLS}
+As discussed in \S~\ref{subsec:approximation_em} a solution of the nonlinear system \eqref{eq:model} in a time window $T_w>0$ can be approximated by Euler--Maruyama scheme leading to the It\^{o} process \eqref{eq:euler_maruyama} and in turn define the first--order time increments \eqref{eq:increments}. 
+This in turn allows us to define an ordinart least--squares regression problem minimizing the $2-$norm of the residual vector \eqref{eq:residual}.
+
+Since the sample is approximately an OUP of the form \eqref{eq:oup_eigenvalue}, we can reasonably fit a linear model of the form $f(x;\theta) = \theta x$ to the time increments.
+Substituting this ansatz into \eqref{eq:increments}, and solving the minimization problem \eqref{eq:lls_problem} yields the following normal equation 
+%
+\begin{equation}\label{eq:normal_equation}
+        \hat\theta = (A^TA)^{-1}A^TY,
+\end{equation}
+%
+where $Y=(Y_j)_{j=1,\dots,n-1}$ is the vector of observed time increments of the sample $\mathcal{X}$ and $A=(X_j)_{j=1,\dots,n-1}$ is the model vector of the linear fit $f$ to the sample $\mathcal{X}$.
+Notice that, by definition, $\hat{\theta}$ is an estimate of the leading eigenvalue $\lambda$ of the underlying nonlinear evolution and thus
+%
+\begin{equation}\label{eq:LLS}
+        \hat\alpha = \hat{\theta}^{\,2},
+\end{equation}
+%
+is a sample estimate of the return rate using an ordinary (linear) least--squares approximation. 
+
+\section{Observation protocol}\label{sec:observation}
+The return rate estimators using the OUP \eqref{eq:OUP}, autoregressive \eqref{eq:AC1} and Euler--Maruyama \eqref{eq:LLS} approximations provide three different, data--driven pipelines to extract $\hat\alpha$ from a given sample $\mathcal{X}$ collected over a time window $T_w=n\Delta$, with $n>0$ number of observations sampled at (regular) frequency $\Delta$.
+As noted at the beginning of \S~\ref{sec:formulation}, however, we then use these estimates to forecast the breaking time $\hat\tau$ given a sequence of samples $\mathcal{X}_1,\dots,\mathcal{X}_N$.
+In this section we address this problem in two parts.
+First, we discuss the accuracy and precision associated to the estimators of the return rate $\hat\alpha$ proposed above.
+Second, we formulate the extrapolation problem of $\hat\tau$ given a sequence $\hat\alpha=\{\hat\alpha_j\}_{j=1,\dots,N}$ of estimators of the return rate and construct the full, data-driven pipeline for the accurate forecasting problem given input timeseries data.
+
+\subsection{Estimating the return rate}\label{subsec:estimators}
+The optimal estimation of the return rate from a finite sample is, perhaps unsurprisingly, highly limited by the quality of the input data provided by the samples $\mathcal{X}_1,\dots,\mathcal{X}_N$.
+We hereby discuss three major design constraints that modellers and scientists have to consider when applying the proposed forecasting methodology to their samples.
+
+\subsubsection{Admissible time horizon}\label{subsubsec:horizon}
+
+First observe that the analytical return rate \eqref{eq:return_rate}, on which the sample estimators \eqref{eq:OUP}, \eqref{eq:AC1} and \eqref{eq:LLS} are based on, is obtained from the time--dependent eigenvalue \eqref{eq:eigenvalue_time}, which is itself evaluated along the stable branch $x_+(\mu)$ of the critical manifold $M_0$.
+However, if the sample $\mathcal{X}$ is assumed to be a slowly forced solution of \eqref{eq:model} away from the bifurcation, then its trend follows the pullback attractor \eqref{eq:pb_attractor} instead of $x_+(t)$.
+In the slow regime (after the fast relaxation of the initial condition) the distance at which $x_{\mathrm{pb}}(t)$ tracks $x_+(\mu(t))$ increases with time and it reaches its maximum at the saddle-node bifurcation $|x_{\mathrm{pb}}(t)-x_+(\mu(t))|=O(\varepsilon^{1/3})$, $t\to\tau$ \cite[Thm.~$2.2.2$]{Berglund2006}.
+We are thus interested in quantifying a time horizon $t=T_c$ for which the return rate $\alpha(t)$ of the quasi-steady equilibrium is (relatively) accurate to that of the pullback attractor $\alpha_{\mathrm{pb}}(t)=\lambda_{\mathrm{pb}}^2(t)=4x_{\mathrm{pb}}^{\,2}(t)$.
+
+Sufficiently far from the saddle-node bifurcation we can exploit the asymptotic expansion of Airy's function \cite[\S~$10.4$]{Abramowitz1965} to approximate \eqref{eq:pullback_attractor} to first-order as
+%
+\begin{equation}\label{eq:asymptotic_pullback_attractor}
+  x_{\mathrm{pb}}(s)\approx \varepsilon^{1/3}\biggl(\sqrt{s} + \frac{1}{4s}\biggr) , \quad s=\varepsilon^{1/3}(\tau-t)\to\infty.
+\end{equation}
+%
+In this regime, the return rate for the pullback attractor is thus
+%
+\begin{equation}\label{eq:pb_return_rate}
+  \alpha_{\mathrm{pb}}(t) = \alpha(t) + \frac{1}{4(\tau-t)^2} + 2\sqrt{\frac{\varepsilon}{\tau-t}},
+\end{equation}
+%
+and dividing each term in \eqref{eq:pb_return_rate} by $\alpha(t)$ gives
+%
+\begin{equation}\label{eq:lag_correction}
+  \frac{\alpha_{\mathrm{pb}(t)}}{\alpha(t)} = 1 + \frac{1}{16 \varepsilon(\tau - t)^3} + \frac{1}{2\sqrt{\varepsilon(\tau - t)^3}} = 1 + 2\eta(t) + \eta^2(t) = \bigl(1+\eta(t)\bigr)^2 ,
+\end{equation}
+%
+where $\eta(t)\coloneqq 1/(4\sqrt{\varepsilon(\tau-t)^3})$ quantifies the lag correction of the return rate of the pullback attractor.
+
+\begin{figure}[!t]
+    \centering 
+    \includegraphics[keepaspectratio, width=\textwidth]{./figures/admissible_time_horizon.pdf}
+    \caption{Illustration of the correction in the return rate $\alpha(t)$ between the quasi--steady equilibrium $x_+(t)$ and the pullback attractor $x_{\mathrm{pb}}(t)$.
+      In panel (a) we show a solution of \eqref{eq:model}, given by the grey timeseries, tracking the pullback attractor, depicted by the yellow curve, and eventually separating from the drifting quasi--steady equilibria, given by the blue curve. 
+      This solution is generated by setting $\varepsilon=10^{-2}$ and $\sigma=0.6\sqrt{\varepsilon}$ in \eqref{eq:model}.
+    In panel (b) we show the effect of this separation on the return rate $\alpha$; the dashed curve is the return rate evaluate along the pullback attractor, while the solid curve is the return rate evaluated at the quasi--steady equilibrium.
+    The vertical dashed grey lines in both panels represent the admissible time horizon for which a subseries of the solution can be used for forecasting, highlighted in pink.
+  }
+    \label{fig:admissible_time_horizon}
+\end{figure}
+
+From \eqref{eq:lag_correction} it follows that $\alpha(t)\approx \alpha_{\mathrm{pb}}(t)$ at any time $t\ll\tau$ such that $\eta(t)\ll1$, from which we obtain the admissible time horizon
+%
+\begin{equation}\label{eq:admissible_time_horizon}
+  T_c \lesssim\tau - \varepsilon^{-1/3} .
+\end{equation}
+
+The critical threshold \eqref{eq:admissible_time_horizon} gives us a criterion for which the estimation of the frozen return rate yields admissible results for the extrapolation of the tipping time, as the lag correction $\eta(t)$ of the pullback attractor with respect to the quasi-steady equilibrium $x_+(t)$ is negligible. 
+This is depicted in Figure~\ref{fig:admissible_time_horizon} in which a sample path, shown by the grey timeseries in panel (a), follows the pullback attractor solution $x_{\mathrm{pb}}(t)$ of \eqref{eq:model}, shown by the yellow curve. 
+Notice how $x_{\mathrm{pb}}(t)$ tracks the drifting quasi--steady equilibrium $x_+(t)$, shown by the blue curve, for some time before the separation becomes visible close to the saddle--node bifurcation.
+This is reflected in the difference in the return rates of $x_{\mathrm{pb}}(t)$ and $x_+(t)$, depicted by the dashed and solid grey curves in panel (b) respectively.
+This discrepancy thus identifies an admissible time horizon, shown by the vertical dashed grey curves, bounded below by the exctintion of the transient of the pullback attractor, converging to the (attracting) slow manifold of the nonautonomous system, and above by \eqref{eq:admissible_time_horizon}.
+
+\subsubsection{Biased estimators}\label{subsubsec:effects}
+Provided that the sample is in the admissible time horizon $t<T_c$ quantified above, a local estimation of $\alpha(t)$ requires that the sample $\mathcal{X}$ is recorded over a time window $T_w$ in which the leading eigenvalue $\lambda(t)$ at the quasi--steady equilibrium remains approximately constant.
+This in turn requires the sample to be limited in a finite observation window $T_w=n\Delta$ that induces biases and uncertainties in the estimation of the return rate.
+
+To quantify those, we shall henceforth adopt an ensemble approach in which $\Omega = \{\mathcal{X}_{j}\}_{j=1,\dots,N}$ denotes a collection of $N>1$ independent and identically distributed finite samples that correspond to different noise realizations of \eqref{eq:model}.
+In particular, let us assume that each sample $\mathcal{X}_j$ in the ensemble $\Omega$ is a sequence of stationary residuals obtained by detrending a finite windowed solution of \eqref{eq:model} so that $t^{(1)}_n\equiv t^{(N)}_n$.
+Then, the resulting OUP \eqref{eq:oup_eigenvalue} can be approximated by order one autoregressive models of the form \eqref{eq:autoregressive}.
+
+Then let $\hat \beta$ be a generic random variable estimating some ground truth $\beta$ from a single sample in the ensemble.
+Denote $\E[\hat \beta]$ to be the ensemble mean of $\hat\beta$ over $\Omega$ and $\Var[\hat\beta]$ to be the variance of $\hat\beta$ over $\Omega$.
+We thus define the bias $b_{\hat\beta}$ and uncertainty $u_{\hat\beta}$ of the estimator $\hat\beta$ in the canonical fashion
+%
+\begin{equation}\label{eq:bias_and_uncertainty}
+  b_{\hat\beta}\coloneqq\E[\hat\beta - \beta] \quad \text{and}\quad u_{\hat\beta}\coloneqq\sqrt{\Var[\hat\beta]} ,
+\end{equation}
+%
+where, depending on the context, these are also referred to as accuracy and precision respectively; here these two terminologies will be used interchangeably.
+
+\paragraph{Bias in the sample variance}
+The return rate estimator \eqref{eq:OUP} uses the sample variance in the OUP approximation.
+It is a standard result that the sample variance $\hat\gamma=\Var[\mathcal{X}]$ is a biased estimator for autocorrelated data.
+Specifically, its accuracy and precision at lag-$1$ are given by \cite[Eq.~$(4.6)$]{Law1991}
+%
+\begin{equation}\label{eq:bias_law}
+  b_{\hat\gamma} = -\frac{2\gamma\rho}{(n-1)(1-\rho)}\quad \text{and} \quad u_{\hat\gamma} = \sqrt{\frac{2\gamma^2(1+\rho^2)}{(n-1)(1-\rho^2)}},
+\end{equation}
+%
+where $\rho$ is the autocorrelation coefficient given in \eqref{eq:ac1}.
+Following a standard delta method \cite[\S~$5.5.4$]{Casella2024}, and using \eqref{eq:sn_variance_return_rate}, we obtain a second-order approximation of the bias in the estimated leading eigenvalue, which reads
+%
+\begin{equation}\label{eq:taylor_expansion_bias}
+  b_{\hat\lambda}^{\text{\tiny OUP}} = \frac{|\lambda|}{\gamma}b_{\hat\gamma} - \frac{|\lambda|}{\gamma^2}u^2_{\hat\gamma}.
+\end{equation}
+%
+Substituting \eqref{eq:bias_law} into \eqref{eq:taylor_expansion_bias} yields a closed form expression for the bias in the estimation of the leading eigenvalue of a finite sample of residuals given its sample variance
+%
+\begin{equation}\label{eq:OUP_bias}
+  b_{\hat\lambda}^{\text{\tiny OUP}} = -\frac{2|\lambda|(1+\rho+2\rho^2)}{(n-1)(1-\rho^2)}.
+\end{equation}
+
+\paragraph{Bias in the sample autocorrelation}
+The return rate estimator \eqref{eq:AC1} uses the squared logarithm of the sample autocorrelation \eqref{eq:ac1_sample}, whose bias is quantified in \cite[Eq.~$(21)$]{Kendall1954}
+%
+\begin{equation*}
+  b_{\hat\rho} = - \frac{1 + 3\rho}{n-1} .
+\end{equation*}
+%
+Applying again the delta method, the above yields the bias in the leading eigenvalue \cite[Eq.~$(12)$]{Yu2012}
+%
+\begin{equation}\label{eq:AC1_bias}
+  b_{\hat\lambda}^{\text{\tiny AC1}} = - \frac{3 + \rho^{-2}}{2\Delta(n-1)} .
+\end{equation}
+%
+
+\paragraph{Bias in the ordinary least--squares solution}
+The return rate estimator \eqref{eq:LLS} is the square of the ordinary least--squares solution of the Euler-Maruyama approximation \eqref{eq:normal_equation}, which coincides with the estimated leading eigenvalue of the sample $\mathcal{X}$ by definition.
+Its bias is thus more straightforward to compute \cite[Eq.~$(4.5)$]{Florens1989} and it reads
+%
+\begin{equation}\label{eq:LLS_bias}
+  b_{\hat\lambda}^{\text{\tiny OLS}} = \frac{\Delta\lambda^2}{2} - \frac{1+3\rho}{\Delta(n-1)}. 
+\end{equation}
+%
+Notice that, while \eqref{eq:OUP_bias} and \eqref{eq:AC1_bias} are negative for all samples up to the saddle-node bifurcation $\lambda=-2\sqrt{-\mu}<0$, the bias in the least--squares estimator \eqref{eq:LLS_bias} changes sign at 
+%
+\begin{equation}\label{eq:unbiased_LLS}
+  \mu = - \frac{1+3\rho}{2\Delta^2(n-1)} ,
+\end{equation}
+%
+for which \eqref{eq:LLS} becomes the only unbiased estimator of the leading eigenvalue.
+%
+\begin{figure}[!t]
+    \centering 
+    \includegraphics[keepaspectratio, width=\textwidth]{./figures/bias_estimators.pdf}
+    \caption{Numerical validation of the return rate bias \eqref{eq:return_rate_bias} given by: (a1)--(b1) the sample variance estimator \eqref{eq:OUP}; the autoregressive model fit \eqref{eq:AC1} and; the Euler--Maruyama approximation \eqref{eq:LLS}.
+      In panels (a1)--(a3) we plot \eqref{eq:return_rate_bias}, in the parameter range $\mu\in[-1,0)$, using \eqref{eq:OUP_bias}, \eqref{eq:AC1_bias} and \eqref{eq:LLS_bias} respectively.
+      In panels (b1)--(b3) we plot the results of Monte Carlo simulations of an ensemble $\Omega=\{\mathcal{X}_j\}_{j=1,\dots,N}$ of $N=200$ independent but stationary solutions of \eqref{eq:model} with $n=400$ realizations and noise level $\sigma=0.02$.
+      At discrete parameter values $\mu\in[-1,0)$, and for each sample $\mathcal{X}_j\in\Omega$, we estimate $\hat\alpha$ using the three techniques discussed above; this forms an ensemble of estimators from which representative statistics are computed.
+    In particular the ensemble mean, shown by the red curves, are compared to the ground truth, black curves, to assess the bias in the estimators; the ensemble interquartile range, shown by the green shaded regions, are used to quantify the uncertainty in the estimators while the blue shaded regions provide the $5^{\text{th}}$-$95^{\text{th}}$ range of the estimators.}
+    \label{fig:bias_estimators}
+\end{figure}
+
+\paragraph{Accuracy and precision of the estimators}
+Eqs.~\eqref{eq:OUP_bias}-\eqref{eq:LLS_bias} measure the accuracy for the estimation of the leading eigeinvalue $\lambda$ of a sample. To convert those into biases of the return rate $\alpha$, notice that
+%
+\begin{equation}
+  \E[\hat\alpha] = \E[\hat\lambda^2] = \E[\hat\lambda]^2 + \Var[\hat\lambda] = (b_{\hat\lambda} + \lambda)^2 + u^2_{\hat\lambda} ,
+\end{equation}
+%
+where in the last equality we used the definitions \eqref{eq:bias_and_uncertainty}.
+Expanding the quadratic term and using the definition of the return rate $\alpha$ we obtain
+%
+\begin{equation}\label{eq:return_rate_bias}
+  b_{\hat\alpha} = b^2_{\hat\lambda} + 2\lambda b_{\hat\lambda} + u^2_{\hat\lambda},
+\end{equation}
+%
+from which we conclude that the accuracy of the estimators depend on both the accuracy $b_{\hat\lambda}$  and the precision $u_{\hat\lambda}$ of the leading eigenvalue $\lambda$.
+In the high sampling frequency limit this uncertainty is approximated by the Cramer--Rao inequality \cite[Thm.~$7.3.9$]{Casella2024} 
+%
+\begin{equation}\label{eq:cramer_rao_bound}
+  u_{\hat\lambda}^2 \to \frac{2|\lambda|}{\Delta(n-1)},\quad\Delta\to 0. 
+\end{equation}
+
+Monte Carlo simulations, depicted in Figure~\ref{fig:bias_estimators}(b1--b3), show that estimating the return rate of a sample $\mathcal{X}$ using the Euler--Maruyama approach \eqref{eq:LLS} yields a more accurate and more precise estimation than the established sample variance \eqref{eq:OUP} and autocorrelation \eqref{eq:AC1}.
+This result matches the second order approximations for the bias of $\hat\alpha$ derived in \eqref{eq:OUP_bias}, \eqref{eq:AC1_bias} and \eqref{eq:LLS_bias}, which we depict across the parameter interval $\mu\in[-1,0)$ in Figure~\ref{fig:bias_estimators}(a1--a3).
+
+\subsubsection{Optimal observation length}\label{subsubsec:window}
+The topic of selecting an optimal window length to forecast critical transitions was addressed in \cite{Chen2022}.
+In particular, the authors showed that windowed observations with less than $10\%$ of the data from a given sample yield spurious early-warning signals.
+Such a study however only considers fixed window lengths across a solution approaching a critical transition, which neglects the changing characteristics of the solution in the slow passage through the saddle-node.
+Here we derive the optimal, time-dependent window length of a sample for the accurate forecasting of the tipping time.
+
+Given a sample $\mathcal{X}=\{X_{t_1},\dots,X_{t_n}\}$ recorded across a window $T_{w}=t_n-t_1$, we look for bounds of the form
+%
+\begin{equation}\label{eq:bounds}
+  L(t)\ll T_w \ll U(t) ,
+\end{equation}
+% 
+in which the residuals retain the necessary properties for the estimation of the return rate \eqref{eq:return_rate}.
+The lower bound $L(t)$ is derived by imposing that the sample $\mathcal{X}$ is observed on a window that is much longer than the relaxation time $1/|\lambda|$ which, from \eqref{eq:eigenvalue_time}, reads
+%
+\begin{equation}\label{eq:lower_bound}
+  L(t) = \frac{1}{2\sqrt{\varepsilon(\tau-t)}}\ll T_w.
+\end{equation}
+%
+This requirement ensures that the realizations $X_j$ in the sample are independent fluctuations around the stable equilibrium $x_+(t)$ due to the decay in autocorrelation. 
+In Figure~\ref{fig:observation_window} we can see the effects of this choice; when the observation window is too short (i.e. $T_w=L(t)=3$) the autocorrelation coefficient does not decay enough to guarantee independence in the observed fluctuations around the drifting quasi--steady equilibrium (panel (b1)).
+On the other hand, when the observation length is sufficiently large (i.e. $T_w = 8 > L(t)$) the same coefficient decays substantially more (at about $5\%$ of its starting value) thereby allowing enough time for the stochastic perturbations to relax back to $x_s(t)$ (panel (b2--b3)).
+
+Regarding the upper bound $U(t)$, it is derived by imposing that the sample $\mathcal{X}$ is quasi--stationary.
+To derive $U(t)$ observe that, from \eqref{eq:eigenvalue_time}, the instantaneous rate of change of the eigenvalue is
+%
+\begin{equation*}
+  \frac{\dd \lambda}{\dd t} \eqqcolon\dot\lambda(t) = \frac{2\varepsilon}{|\lambda(t)|} ,
+\end{equation*}
+%
+which is positive and monotonically increasing for any $t<\tau$, which implies that $\dot\lambda(t_n)=\sup_{t_1<t<t_n}\dot\lambda(t)$ over any finite time window $(t_1,t_n)$.
+By setting $T_{w}=t_n-t_1$ it follows
+%
+\begin{equation*}
+  0<\Delta\lambda = \lambda(t_n) - \lambda(t_1) = \int_{t_1}^{t_n}\dot\lambda(t)dt < \dot\lambda(t_n)T_{w}  = \frac{2 \varepsilon}{|\lambda(t_n)|}T_{w},
+\end{equation*}
+%
+and dividing each term by $|\lambda(t_n)|$ yields
+%
+\begin{equation*}
+  \frac{\Delta\lambda}{|\lambda(t_n)|} < \frac{2 \varepsilon}{\lambda^2(t_n)}T_{w} .
+\end{equation*}
+%
+Our requirement for the sample $\mathcal{X}$ to be quasi-stationarity across $T_{w}$ corresponds to small changes of the leading eigenvalue compared to its endpoint value, i.e. $\Delta\lambda/|\lambda(t_n)|\ll 1$, which is guaranteed by imposing
+%
+\begin{equation*}
+  \frac{2 \varepsilon}{\lambda^2(t_n)}T_{w} \ll 1 ,
+\end{equation*}
+%
+yielding a sufficient condition for the upper bound of the window length
+%
+\begin{equation}\label{eq:upper_bound}
+  T_w\ll U(t) = \frac{\lambda^2(t)}{2 \varepsilon} = 2(\tau - t),
+\end{equation}
+%
+where the last equality follows from \eqref{eq:return_rate}.
+Once again, in Figure~\ref{fig:observation_window} we depict how the upper bound constraint affects the stationarity of the sample. 
+At a given $\varepsilon>0$, if the sample is too long it leads to changes in the leadeing eigenvalue that are comparable to the values of the same quantity at the end of the window, thereby not ensuring quasi--stationarity (panel (c3)).
+For short enough observation lengths however, the same quantity reduces to a negligible fraction, which guarantees that the drift of $x_s(t)$ is not overly pronounced (panels (c1--c2)).
+
+Is thus clear that the optimal observation length of a striding window must strike a balance between guaranteeing conditional independence of the collected obseravations while ensuring quasi--stationarity of the sample.
+Substituting \eqref{eq:lower_bound} and \eqref{eq:upper_bound} into \eqref{eq:bounds} provides us such window length protocol
+%
+\begin{equation}\label{eq:window_length}
+  \frac{1}{2\sqrt{\varepsilon(\tau-t)}}\ll T_w \ll 2(\tau - t),
+\end{equation}
+%
+where notice that only the lower bound depends on the speed of the parameter $\varepsilon$.
+We further observe that, since both $L(t)$, $U(t)$ depend on $t$ through its distance to the breaking time $\tau$, it may be necessary to vary the window length $T_w(t)$ as a function of time in order for it to be bounded within the optimality region. 
+However, since $L(t)$ is monotonically increasing and $U(t)$ is monotonically decreasing in $t$, it is always possible to find a fixed value of $T_w(t)=T_w$ that can be used for all times up to the admissible time horizon $T_c$.
+An example of this property is shown by the purple line in Figure~\ref{fig:observation_window}(a) bounded from above by the red line, depicting the decreasing $U(t)$, and from below by the blue curve, depicting the increasing $L(t)$, for all $t<T_c$.
+%
+\begin{figure}[!t]
+    \centering 
+    \includegraphics[keepaspectratio, width=0.925\textwidth]{./figures/observation_window.pdf}
+    \caption{Bounds of the observation window and its effect on the forecasting problem.
+      Panel (a), vertical axis in logarithmic scale: the optimal length $T_w$ (purple line) for \eqref{eq:model} is fixed over time within the lower \eqref{eq:lower_bound} and upper bound \eqref{eq:upper_bound} (blue and red curves respectively). The time horizon \eqref{eq:admissible_time_horizon} and breaking time \eqref{eq:breaking_time} are indicated for reference (dashed grey and solid black vertical line respectively).
+      Panels (b1--b3): decay of the autocorrelation coefficient \eqref{eq:ac1} within the window of length equal to the time coordinate of the colored circles in panel (a). 
+      An observation length on the lower bound (panel (b1)) corresponds to shorter relaxation time $1/|\lambda|$.
+      The three panels have different time scales to emphasize the lethargic effect of relaxation of the autocorrelation coefficient $\rho$.
+      Panels (c1--c3), vertical axes in logarithmic scale: relative change in the eigenvalue across the window of length corresponding to the colored curves in panel (a). 
+    An observation length on the upper bound (panel c3) corresponds to near unity relative change at all time, i.e. $\Delta\lambda\approx|\lambda|$.}
+    \label{fig:observation_window}
+\end{figure}
+
+\subsection{Extrapolating the tipping time}\label{subsec:extrapolators}
+Having derived the design conditions for the collection of samples that yield optimal estimators $\hat\alpha$ we are now ready to specify the full data-driven pipeline for the forecasting of the breaking time $\tau$.
+As anticipated in \S~\ref{sec:formulation}, given a sequence of estimators $\hat\alpha=\{\hat\alpha_j\}_{j=1,\dots,N}$, the forecasting of $\tau$ is translated into an extrapolation problem $\hat\tau = -\hat q/\hat m$ via the linear fit $\hat\alpha(t)=\hat m t + \hat q$ of slope $\hat m$ and intercept $\hat q$.
+As for the Euler--Maruyama approximation outlined in \S~\ref{subsec:LLS}, the linear regression of the sample $\hat\alpha$ to the fit $(\hat q,\hat m)^T$ corresponds to a linear least--squares problem whose solution is given by the normal equation 
+%
+\begin{equation}\label{eq:ordinary_regression}
+  \begin{pmatrix}
+       \hat q \\
+       \hat m
+     \end{pmatrix} = \Bigl(B^TB\Bigr)^{-1}B^T\hat\alpha,
+\end{equation}
+%
+where $B = (1, t_j)_{j=1,...,N}$ is the model matrix and $\hat\alpha_j=\hat\alpha(t_j)$ is the estimated return rate at time $t_j$.
+To be an efficient estimator of $(\hat q,\hat m)^T$ the solution \eqref{eq:ordinary_regression} requires that the uncertainty in the input data is homogeneous (i.e. assuming \emph{homoskedasticity}) .
+This however is clearly not the case for the return rate sample $\hat\alpha$ as evidenced in Figure~\ref{fig:bias_estimators}(b1--b3); in particular, all three estimators \eqref{eq:OUP}, \eqref{eq:AC1} and \eqref{eq:LLS} appear to have decreasing uncertainty as the system is driven closer to the saddle-node bifurcation.
+Therefore the heterogeneity in the uncertainty of the sample $\hat\alpha(t)$ (i.e. \emph{heteroskedasticiy}) makes the ordinary least--square regression \eqref{eq:ordinary_regression} an inefficient point estimate of the linear trend $\hat m$ and intercept $\hat q$ \cite{White1980}.
+Assuming that, albeit heterogeneous, the uncertainty $u_{\hat\alpha_j}$ in the estimate $\hat\alpha_j$ is uncorrelated with that of any other estimate $\hat \alpha_k$ in the sequence $\hat\alpha$, then the weighted least--squares formulation
+%
+\begin{equation}\label{eq:weighted_regression}
+  \begin{pmatrix}
+       \hat q \\
+       \hat m
+     \end{pmatrix} = \Bigl(B^TWB\Bigr)^{-1}B^TW\hat\alpha,\quad W = \mathrm{diag}\Bigl(u^{-2}_{\hat\alpha_j}\Bigr)_{j=1,\dots,N},
+\end{equation}
+%
+provides the best possible (unbiased) estimator for the linear fit \cite{Aitken1936}.
+Using the squared residuals of the ordinary least--squares solution \eqref{eq:ordinary_regression} as heteroskedasticiy--consistent estimators of the entries of the weight matrix $W$ \cite[Thm.~$1$]{White1980}, one can thus implement the full, data-driven (weighted) extrapolation problem \eqref{eq:weighted_regression}, from the sequence $\hat\alpha$, to forecast the breaking time $\hat\tau$.

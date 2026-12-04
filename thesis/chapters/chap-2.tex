@@ -3,7 +3,8 @@ In the mathematical context, several disciplines need to be considered in order 
 In this chapter we provide the minimal amount of mathematical background in order to establish the theory of early--warning signals in tipping events induced by bifurcations.
 To do so we split the preliminaries into two main areas: the theory of continuous--time stochastic processes in \S~\ref{sec:stochastic_processes}, and the theory of dynamical systems in \S~\ref{sec:dynamical_systems}.
 
-While we aim for rigour and completeness, we will state results that are commonly known in the literature without proving them; our scope is to equip the reader with the necessary tools to properly contextualize the novel research presented in the later chapters of the present thesis without overwhelming the work with relatively well-established results.
+The aim of this chapter is to provide the reader with the necessary tools, commonly known in the literature, to properly contextualize the research presented in the later chapters of the present thesis, making it self--contained.
+The content hereby presented is thus a concise overview of the mathematical structures underlying critical transitions and early--warning signals adapted from several standard reference, precisely \cite{Risken1989,Oksendal2000,Gardiner2009,Berglund2006,Freidlin2012,Casella2024,Kuznetsov2023}.
 Both sections presented here culminate with advanced, frontier level topics in stochastic processes and dynamical systems, namely the theory of large deviations in \S~\ref{subsec:ldt} and the theory of singular perturbations in \S~\ref{subsubsec:gspt}.
 These two theories form the cornerstone of the research outlined in subsequent chapters and as such we strongly encourage readers already familiar with stochastic processes and dynamical systems to still consult those for proper context.
 
@@ -386,7 +387,7 @@ The notion of topological equivalence can thus be further generalized to paramet
 where $f,\,g:\mathbb{R}^{d}\to\mathbb{R}^{d}$ and $\mu,\,\nu\in\mathbb{R}^{p}$.
 Then $f$ and $g$ are topologically equivalent if there exist a homeomorphism $q$ of the parameter space $\nu = q(\mu)$ and a parameter--dependent change of coordinates $h_{\mu}$ of the state space $y = h_{\mu}(x)$ such that solutions $x(t)$ at parameter $\mu$ map to solutions $y(t)$ at parameter $\nu$.
 
-\subsection{The saddle--node normal form}
+\subsection{The saddle--node normal form}\label{subsec:saddle_node_normal_form}
 Of the many bifurcations that have been characterized in the past sixty years, the saddle--node bifurcation is the one that is of sole interest in this thesis as it is able to produce the bifurcation--induced critical transitions of interest in the many applications discussed throughout Chapter~\ref{chap:introduction}.
 
 The saddle--node bifurcation involves two equilibria, one stable and one unstable; when the two meet, for some critical value $\mu_c$ of the parameter of the vector field $f$, they collapse onto a non--hyperbolic equilibrium and vanish from the state space subsequently.
