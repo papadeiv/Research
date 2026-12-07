@@ -352,6 +352,39 @@ We thus define the bias $b_{\hat\beta}$ and uncertainty $u_{\hat\beta}$ of the e
 %
 where, depending on the context, these are also referred to as accuracy and precision respectively; here these two terminologies will be used interchangeably.
 
+\paragraph{The Delta method}
+In the quantification of the bias and uncertainty \eqref{eq:bias_and_uncertainty} of the return rate estimators $\hat \alpha$, we will need to compute the expectation and variance operators of (generically) non--affine functions of random variables.
+This is usually not possible in closed form and instead we will realy on an analytical approximation often called the \emph{Delta method} \cite[\S~$5.5.4$]{Casella2024}.
+Hew we briefly outline the general steps of the method to derive such approximations.
+
+Consider $X\in\mathbb{R}$ to be a univariate random variable of mean $\bar x$ and $g:\mathbb{R}\to \mathbb{R}$ be a sufficiently smooth (at least continuous and differentiable) function of $X$.
+A first--order expansion of $g(X)$ around its mean reads
+%
+\begin{equation*}
+  g(X) = g(\bar x) + g'(\bar x)(X - \bar x) + o(|X - \bar x|),
+\end{equation*}
+%
+whereby its expectation yields
+%
+\begin{equation}\label{eq:expectation}
+  \begin{aligned}
+    \E[g(X)] &= \E[g(\bar x) + g'(\bar x)(X - \bar x)] = \\
+             &= g(\bar x) + g'(\bar x)\E[X - \bar x] = g(\bar x),
+  \end{aligned}
+\end{equation}
+%
+by exploiting the linearity of the $\E[\cdot]$ operator.
+As per its definition, and using \eqref{eq:expectation}, we can approximate the variance of $g(X)$ to be
+%
+\begin{equation}\label{eq:variance}
+  \begin{aligned}
+    \Var[g(X)] &= \E\Bigl[\bigl((g(X) - g(\bar x))\bigr)^{2}\Bigr] = \E\bigr[g^2(X)\bigl] - \E\bigl[g(X)\bigr]^2 = \\
+               &= \E\Bigl[\bigl(g(\bar x) + g'(\bar x)(X - \bar x)\bigr)^{2}\Bigr] - g^2(\bar x) = \\
+               &= \E\Bigl[\bigl(g'(\bar x)(X - \bar x)\bigr)^{2}\Bigr] = \\
+               &= \bigl(g'(\bar x)\bigr)^{2}\Var[X].
+  \end{aligned}
+\end{equation}
+
 \paragraph{Bias in the sample variance}
 The return rate estimator \eqref{eq:OUP} uses the sample variance in the OUP approximation.
 It is a standard result that the sample variance $\hat\gamma=\Var[\mathcal{X}]$ is a biased estimator for autocorrelated data.
@@ -362,7 +395,7 @@ Specifically, its accuracy and precision at lag-$1$ are given by \cite[Eq.~$(4.6
 \end{equation}
 %
 where $\rho$ is the autocorrelation coefficient given in \eqref{eq:ac1}.
-Following a standard delta method \cite[\S~$5.5.4$]{Casella2024}, and using \eqref{eq:sn_variance_return_rate}, we obtain a second-order approximation of the bias in the estimated leading eigenvalue, which reads
+Following the Delta method outlined above, and using \eqref{eq:sn_variance_return_rate}, we obtain the approximate bias in the estimated leading eigenvalue, which reads
 %
 \begin{equation}\label{eq:taylor_expansion_bias}
   b_{\hat\lambda}^{\text{\tiny OUP}} = \frac{|\lambda|}{\gamma}b_{\hat\gamma} - \frac{|\lambda|}{\gamma^2}u^2_{\hat\gamma}.
